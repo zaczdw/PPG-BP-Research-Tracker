@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T13:01:20.860Z",
-  "record_count": 131,
-  "reviewed_count": 131,
+  "generated_at": "2026-12-03T13:57:52.465Z",
+  "record_count": 132,
+  "reviewed_count": 132,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12124,6 +12124,97 @@
         "checked_on": "2026-11-30",
         "basis": "Electronics出版社文章页",
         "note": "2026-11-29发表，2026-11-30收录；DOI处于注册状态。"
+      }
+    },
+    {
+      "id": "ppgbp-132-covariate-stratified-bp",
+      "title": "Covariate-Stratified Model for Cuffless Blood Pressure Estimation",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-03",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE Journal of Biomedical and Health Informatics",
+        "doi": "10.1109/JBHI.2026.3759801",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43123742/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "PPG",
+        "hypertension history",
+        "subgroup modeling"
+      ],
+      "datasets": [
+        "摘要未披露"
+      ],
+      "input_signals": [
+        "PPG",
+        "高血压病史（路由协变量）"
+      ],
+      "model_method": "按已记录的高血压病史将每名受试者路由到相应子模型；每个模型仅在自身分层人群上训练，以拟合不同的PPG—BP映射，并与全人群统一模型比较。具体模型架构、数据集和样本量未在摘要披露。",
+      "main_results": "摘要报告准确度、群体偏差及单样本推理效率优于较大的全局模型，并称PPG单信号版本结果一致；未给出MAE、偏差或效应量数值，不能量化改善幅度。",
+      "calibration": {
+        "type": "calibration-free per abstract",
+        "points": 0,
+        "timing": "不适用",
+        "notes": "摘要称无需校准；除PPG外，仍需已知的高血压病史用于选择模型。"
+      },
+      "subject_split": {
+        "status": "unknown",
+        "notes": "摘要未交代训练/验证/测试是否按人隔离、分层比例或窗口重叠处理。"
+      },
+      "external_validation": {
+        "status": null,
+        "dataset_or_cohort": "未从摘要核实",
+        "notes": "数据集及外部队列均未披露。"
+      },
+      "deployment": {
+        "level": "abstract-level evidence",
+        "judgment": "部署可行性尚待全文与外部验证",
+        "inference_inputs": [
+          "PPG",
+          "既有高血压病史"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "需要PPG及预先记录的病史；病史未知或错误时的路由策略、长期监测和独立外部验证均未从摘要核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未披露",
+        "abp_bp_alignment": "未披露",
+        "abp_bp_windowing": "未披露",
+        "abp_bp_quality_filtering": "未披露",
+        "target_dependent_calibration": "作者称无校准；路由协变量时点未知",
+        "window_leakage": "未披露",
+        "subject_leakage": "摘要未交代训练/验证/测试是否按人隔离、分层比例或窗口重叠处理。",
+        "notes": "按病史路由需要在预测前已有临床协变量；若病史来源于测试同期BP可能引入目标依赖，摘要未说明来源和时点。ABP/BP对齐、切窗、筛选、归一化及反归一化流程均未披露，无法排除泄露。"
+      },
+      "notes": "PubMed电子发表日期2026-12-02；2026-12-03收录。作者主页列2027卷期，不改变已核实的在线发表年份。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-03",
+      "dataset": [
+        "摘要未披露"
+      ],
+      "inference_inputs": [
+        "PPG",
+        "既有高血压病史"
+      ],
+      "study_summary": {
+        "goal": "评估高血压病史分层能否减少可穿戴PPG血压估计中的群体间误差，并以性别分层作比较。",
+        "method": "按已记录的高血压病史将每名受试者路由到相应子模型；每个模型仅在自身分层人群上训练，以拟合不同的PPG—BP映射，并与全人群统一模型比较。具体模型架构、数据集和样本量未在摘要披露。",
+        "results": "摘要报告准确度、群体偏差及单样本推理效率优于较大的全局模型，并称PPG单信号版本结果一致；未给出MAE、偏差或效应量数值，不能量化改善幅度。",
+        "conclusion": "分层模型的定性结果积极，但尚缺数值和完整验证流程。",
+        "takeaway": "无需袖带校准仍不等于无需临床先验；病史路由需与测试BP隔离。",
+        "deployment": "需要PPG及预先记录的病史；病史未知或错误时的路由策略、长期监测和独立外部验证均未从摘要核实。",
+        "leakage": "按病史路由需要在预测前已有临床协变量；若病史来源于测试同期BP可能引入目标依赖，摘要未说明来源和时点。ABP/BP对齐、切窗、筛选、归一化及反归一化流程均未披露，无法排除泄露。",
+        "evidence_status": "PubMed原始摘要和电子发表日期核验，未获取全文。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-03",
+        "basis": "PubMed ArticleDate Electronic",
+        "note": "2026-12-02首次在线，2026-12-03收录；作者主页列2027卷期。"
       }
     }
   ]
