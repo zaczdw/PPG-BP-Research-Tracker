@@ -295,3 +295,14 @@ footer p { color: var(--muted); font-size: 11px; }
   .reading-flow article { grid-template-columns: 34px 1fr; padding: 18px 16px; gap: 10px; }
   .card-meta em { width: 100%; margin-left: 0; justify-self: start; }
 }
+
+.report-archive { margin-bottom: 32px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.report-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.report-controls div { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.report-controls span, .report-controls label { color: var(--muted); }
+.report-controls select { margin-left: 4px; padding: 6px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+.report-body { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); line-height: 1.7; overflow-wrap: anywhere; }
+.report-body h3, .report-body h4 { margin-top: 10px; font-weight: 700; }
+.report-body p, .report-body ul { margin: 8px 0; }
+.report-body ul { padding-left: 1.3em; list-style: disc; }
+.report-body a { color: var(--mint-deep); text-decoration: underline; }

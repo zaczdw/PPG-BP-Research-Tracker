@@ -5,6 +5,31 @@ import tracker from "./papers.json";
 
 type Paper = (typeof tracker.records)[number];
 type Scalar = string | number | boolean | null;
+type DailyReport = { date: string; markdown: string };
+
+function ReportInline({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) => {
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/.exec(part);
+    if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+    if (part.startsWith("`") && part.endsWith("`")) return <code key={i}>{part.slice(1, -1)}</code>;
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    return part;
+  });
+}
+
+function ReportBody({ markdown }: { markdown: string }) {
+  return markdown.trim().split(/\r?\n\s*\r?\n/).flatMap((block, i) => {
+    const lines = block.trim().split(/\r?\n/);
+    if (lines.every((line) => /^[-*] /.test(line))) {
+      return <ul key={i}>{lines.map((line, j) => <li key={j}><ReportInline text={line.slice(2)} /></li>)}</ul>;
+    }
+    return lines.map((line, j) => {
+      if (/^# /.test(line)) return null;
+      if (/^#{2,6} /.test(line)) return <h4 key={`${i}-${j}`}><ReportInline text={line.replace(/^#+ /, "")} /></h4>;
+      return <p key={`${i}-${j}`}><ReportInline text={line} /></p>;
+    });
+  });
+}
 
 const deployLabel: Record<string, string> = {
   conditional: "需个体校准",
@@ -108,6 +133,24 @@ export default function Home() {
   const [audit, setAudit] = useState("all");
   const [visible, setVisible] = useState(12);
   const [selected, setSelected] = useState<Paper | null>(null);
+  const [reports, setReports] = useState<DailyReport[] | null>(null);
+  const [reportError, setReportError] = useState(false);
+  const [reportDate, setReportDate] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(new URL("daily/reports.json", document.baseURI), { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Report archive unavailable");
+        return response.json() as Promise<DailyReport[]>;
+      })
+      .then(setReports)
+      .catch(() => { if (!controller.signal.aborted) setReportError(true); });
+    return () => controller.abort();
+  }, []);
+
+  const latestReportDate = reports?.[0]?.date;
+  const activeReport = reports?.find((report) => report.date === (reportDate || latestReportDate));
 
   useEffect(() => {
     if (!selected) return;
@@ -183,7 +226,7 @@ export default function Home() {
           <span><strong>PPG·BP Evidence Atlas</strong><small>无袖带血压研究审计库</small></span>
         </a>
         <nav aria-label="主要导航"><a href="#daily">今日简报</a><a href="#papers">论文搜索</a><a href="#audit">泄露审计</a></nav>
-        <span className="update-pill">更新至 {latestDate?.replaceAll("-", ".")}</span>
+        <span className="update-pill">最近检索 {latestReportDate?.replaceAll("-", ".") ?? "—"}</span>
       </header>
 
       <section className="hero" id="top">
@@ -209,7 +252,18 @@ export default function Home() {
       </section>
 
       <section className="daily-section" id="daily">
-        <div className="section-heading"><div><span>今日简报 · {latestDate}</span><h2>最新纳入数据库</h2></div><p>共 {latest.length} 项新增或补录</p></div>
+        <div className="section-heading"><div><span>每日研究</span><h2>检索日报与论文收录</h2></div></div>
+        <div className="report-archive">
+          <div className="report-controls">
+            <div><strong>最近检索：{latestReportDate ?? "—"}</strong><span>最近论文收录：{latestDate ?? "—"}</span></div>
+            {!!reports?.length && <label>查看日报 <select value={activeReport?.date ?? ""} onChange={(event) => setReportDate(event.target.value)}>
+              {reports.map((report) => <option key={report.date} value={report.date}>{report.date}</option>)}
+            </select></label>}
+          </div>
+          {activeReport ? <article className="report-body" aria-label={`${activeReport.date} 检索日报`}><h3>{activeReport.date} 检索日报</h3><ReportBody markdown={activeReport.markdown} /></article> :
+            <p role="status">{reportError ? "日报暂时加载失败，请刷新重试。" : reports ? "暂无日报归档。" : "正在读取日报归档…"}</p>}
+        </div>
+        <div className="section-heading"><div><span>最近论文收录 · {latestDate}</span><h2>最新纳入数据库</h2></div><p>共 {latest.length} 项新增或补录</p></div>
         <div className="daily-layout">
           <div className="daily-list">
             {latest.map((paper, index) => (
