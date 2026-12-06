@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T15:53:06.226Z",
-  "record_count": 132,
-  "reviewed_count": 132,
+  "generated_at": "2026-12-06T00:03:07.345Z",
+  "record_count": 133,
+  "reviewed_count": 133,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12215,6 +12215,100 @@
         "checked_on": "2026-12-03",
         "basis": "PubMed ArticleDate Electronic",
         "note": "2026-12-02首次在线，2026-12-03收录；作者主页列2027卷期。"
+      }
+    },
+    {
+      "id": "ppgbp-133-bimodal-wearable-bp-variations",
+      "title": "Continuous cuffless monitoring of arterial blood pressure variations in healthy volunteers using a bimodal wearable experimental medical device",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-06",
+      "record_type": "paper",
+      "source": {
+        "venue": "medRxiv（预印本）",
+        "doi": "10.64898/2026.11.30.26369352",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.30.26369352v1",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "PPG",
+        "ECG",
+        "cuffless BP",
+        "dynamic BP tracking"
+      ],
+      "datasets": [
+        "法国单中心研究自采：18 名健康志愿者，19–64 岁；53,966 个心搏，61.5% 入选"
+      ],
+      "input_signals": [
+        "ECG（1 kHz）",
+        "桡动脉 PPG（1 kHz）"
+      ],
+      "model_method": "通过可获取原始数据的自研设备采集 1 kHz ECG 和桡动脉 PPG；使用连续无创参考 BP，以及 RMSE 和 Bland–Altman 分析评价。模型结构未从摘要核实。",
+      "main_results": "初始个体校准后，全范围（SBP 90–195、DBP 45–120 mmHg）平均 RMSE 为 14.9/9.2 mmHg；较常见范围（SBP 110–160、DBP 60–90 mmHg）为 13.4/8.0 mmHg。53,966 心搏中 61.5% 入选。",
+      "calibration": {
+        "type": "individual initial BP calibration",
+        "points": null,
+        "timing": "初始",
+        "notes": "每名参与者先做个体血压校准；参考设备、校准点数量和是否将校准点排除出评估，未从摘要核实。"
+      },
+      "subject_split": {
+        "status": "unknown",
+        "notes": "摘要未交代训练/测试是否按人分组，或同一人的不同活动是否跨划分。"
+      },
+      "external_validation": {
+        "status": null,
+        "dataset_or_cohort": null,
+        "notes": "摘要仅报告 18 名健康志愿者的可行性研究，未见独立外部验证。"
+      },
+      "deployment": {
+        "level": "controlled feasibility study",
+        "judgment": "动态可行性初步证据，不足以支持实地连续监测",
+        "inference_inputs": [
+          "ECG",
+          "桡动脉 PPG",
+          "预先获得的个人参考 BP（初始校准）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "健康受试者、小规模、受控活动，且约四成心搏未入选。须同步 ECG 与桡动脉 PPG，并先取得个人参考 BP；尚不能推及全天无监督使用或免校准。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未披露",
+        "abp_bp_alignment": "参照为连续无创 BP；同步与对齐实现未知",
+        "abp_bp_windowing": "逐搏分析；标签是否决定心搏边界未披露",
+        "abp_bp_quality_filtering": "仅 61.5% 心搏入选；未披露筛搏是否使用参考 BP",
+        "target_dependent_calibration": "每名参与者先做个体血压校准；参考设备、校准点数量和是否将校准点排除出评估，未从摘要核实。",
+        "window_leakage": "未知心搏或活动记录是否跨训练与测试划分",
+        "subject_leakage": "摘要未交代训练/测试是否按人分组，或同一人的不同活动是否跨划分。",
+        "notes": "连续无创血压作为评估参照；对齐、筛搏、跨划分以及反归一化是否使用测试 BP 均未从摘要核实，不能认定无泄露。"
+      },
+      "notes": "medRxiv v1 于 2026-12-02 公开（并非 DOI 中的 11 月 30 日），2026-12-06 补录。预印本、未同行评审；注册编号 NCT05393401。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-06",
+      "dataset": [
+        "法国单中心研究自采：18 名健康志愿者，19–64 岁；53,966 个心搏，61.5% 入选"
+      ],
+      "inference_inputs": [
+        "ECG",
+        "桡动脉 PPG",
+        "预先获得的个人参考 BP（初始校准）"
+      ],
+      "study_summary": {
+        "goal": "考察 ECG 和桡动脉 PPG 能否在运动、认知应激与放松等条件下估算连续血压变化。",
+        "method": "通过可获取原始数据的自研设备采集 1 kHz ECG 和桡动脉 PPG；使用连续无创参考 BP，以及 RMSE 和 Bland–Altman 分析评价。模型结构未从摘要核实。",
+        "results": "初始个体校准后，全范围（SBP 90–195、DBP 45–120 mmHg）平均 RMSE 为 14.9/9.2 mmHg；较常见范围（SBP 110–160、DBP 60–90 mmHg）为 13.4/8.0 mmHg。53,966 心搏中 61.5% 入选。",
+        "conclusion": "可行性结果需要在更大、非受控人群中验证。",
+        "takeaway": "逐搏覆盖率和全范围误差应同时报告；不能把较窄 BP 范围的误差当成全量性能。",
+        "deployment": "健康受试者、小规模、受控活动，且约四成心搏未入选。须同步 ECG 与桡动脉 PPG，并先取得个人参考 BP；尚不能推及全天无监督使用或免校准。",
+        "leakage": "连续无创血压作为评估参照；对齐、筛搏、跨划分以及反归一化是否使用测试 BP 均未从摘要核实，不能认定无泄露。",
+        "evidence_status": "核对 medRxiv 原始摘要及版本日期，未核验全文和代码。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-06",
+        "basis": "medRxiv v1 原始页面的 Posted 日期和 DOI",
+        "note": "medRxiv v1 于 2026-12-02 公开（并非 DOI 中的 11 月 30 日），2026-12-06 补录。预印本、未同行评审；注册编号 NCT05393401。"
       }
     }
   ]
