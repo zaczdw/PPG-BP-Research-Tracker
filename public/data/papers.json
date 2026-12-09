@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-06T00:03:07.345Z",
-  "record_count": 133,
-  "reviewed_count": 133,
+  "generated_at": "2026-12-09T00:01:32.658Z",
+  "record_count": 134,
+  "reviewed_count": 134,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12309,6 +12309,105 @@
         "checked_on": "2026-12-06",
         "basis": "medRxiv v1 原始页面的 Posted 日期和 DOI",
         "note": "medRxiv v1 于 2026-12-02 公开（并非 DOI 中的 11 月 30 日），2026-12-06 补录。预印本、未同行评审；注册编号 NCT05393401。"
+      }
+    },
+    {
+      "id": "ppgbp-134-maml-free-living-sbp",
+      "title": "Model-Agnostic Meta-Learning for Personalized Systolic Blood Pressure Estimation in Free-Living Context with Adaptive Learning Rate",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-09",
+      "record_type": "paper",
+      "source": {
+        "venue": "Sensors",
+        "doi": "10.3390/s26237720",
+        "url": "https://www.mdpi.com/1424-8220/26/23/7720",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "few-shot calibration",
+        "free-living SBP"
+      ],
+      "datasets": [
+        "台大医院静息腕部 PPG（256 Hz），水银血压计参考",
+        "独立受试者的 24 小时动态记录：15 人、22–81 岁，SENSIO 手表腕部 PPG（64 Hz）与三轴加速度，SunTech ABPM 参考"
+      ],
+      "input_signals": [
+        "15 秒腕部 PPG 波形及形态、导数、加权脉搏分解特征",
+        "人口学信息",
+        "三轴加速度（窗口选择与质量筛选）"
+      ],
+      "model_method": "静息队列离线训练 CNN 的 MAML 初始化；多步损失（MSL）优化，按人以 3–5 个校准点微调，学习率选择仅用校准集；通过动态袖带参考评估收缩压及夜间下降幅度。",
+      "main_results": "3 点校准、3 步微调、适应性学习率：逐人均值 SBP RMSE 7.43 mmHg（日间 6.34、夜间 7.96），夜间下降幅度 MAE 4.52 mmHg。5 点设置下最低逐人平均 RMSE 6.63 mmHg；每名受试者动态测量保留率 26%–81%（中位 60%）。未报告 DBP 预测性能。",
+      "calibration": {
+        "type": "individual few-shot",
+        "points": 3,
+        "timing": "回顾性选取同一测试日 3–5 点",
+        "notes": "主结果使用 3 点。受试者内校准集和评估集分开，但校准点包含经极值剔除后的全天最高、最低参考 SBP。"
+      },
+      "subject_split": {
+        "status": "subject-disjoint",
+        "notes": "静息元训练、动态元测试受试者互不重叠；测试者自己的校准与评估样本不重合，不同于按时间先校准再前瞻评估。"
+      },
+      "external_validation": {
+        "status": true,
+        "dataset_or_cohort": "与静息训练受试者不重叠的 15 人自由生活动态队列",
+        "notes": "跨场景、独立受试者验证；未见另一个外部中心、独立团队或不同设备复现。"
+      },
+      "deployment": {
+        "level": "retrospective feasibility study",
+        "judgment": "需要脱离 ABPM 时间戳与标签选点的前瞻验证",
+        "inference_inputs": [
+          "15 秒腕部 PPG 波形及形态、导数、加权脉搏分解特征",
+          "人口学信息",
+          "三轴加速度（窗口选择与质量筛选）",
+          "每人 3–5 次预先配对的参考 SBP（微调）"
+        ],
+        "current_reference_bp_required": true,
+        "notes": "回归本身未见输入当次参考 SBP；但研究按 ABPM 时间戳切窗，参考 SBP 用于排除极值和选校准、评估样本。实际端侧工作流须在预设时点校准，独立切窗与质控，并前瞻验证覆盖率和误差。"
+      },
+      "leakage_audit": {
+        "risk_level": "high",
+        "abp_bp_denormalization": "PPG 归一化至 [-1, 1]，未见用当次参考 BP 反归一化",
+        "abp_bp_alignment": "ABPM 时间戳定位充气检测窗口，并用相邻测量验证事件",
+        "abp_bp_windowing": "基于袖带充气事件提取充气前片段；以 ACC 选低活动窗口",
+        "abp_bp_quality_filtering": "PPG 重构误差与 ACC 用于质量筛选；测试参考 SBP 极值也参与筛选",
+        "target_dependent_calibration": "测试日参考 SBP 高低值决定部分校准点，部分评估点同样按参考 SBP 选择",
+        "window_leakage": "校准与评估样本互斥；未证实按时间严格隔离",
+        "subject_leakage": "论文明确静息训练、动态测试受试者不重叠",
+        "notes": "独立受试者及校准评估样本互斥不能消除回顾性参考依赖：测试日 ABPM 时间戳参与切窗；参考 SBP 用于极值剔除、选校准极值及选部分评估点。未发现当次参考血压用于反归一化的描述。"
+      },
+      "notes": "《Sensors》原文首页 DOI 与在线发表日期：2026-12-06；2026-12-09 核实补录。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-09",
+      "dataset": [
+        "台大医院静息腕部 PPG（256 Hz），水银血压计参考",
+        "独立受试者的 24 小时动态记录：15 人、22–81 岁，SENSIO 手表腕部 PPG（64 Hz）与三轴加速度，SunTech ABPM 参考"
+      ],
+      "inference_inputs": [
+        "15 秒腕部 PPG 波形及形态、导数、加权脉搏分解特征",
+        "人口学信息",
+        "三轴加速度（窗口选择与质量筛选）",
+        "每人 3–5 次预先配对的参考 SBP（微调）"
+      ],
+      "study_summary": {
+        "goal": "评估少量校准能否适配自由生活腕部 PPG 的收缩压和夜间下降幅度估计。",
+        "method": "静息队列离线训练 CNN 的 MAML 初始化；多步损失（MSL）优化，按人以 3–5 个校准点微调，学习率选择仅用校准集；通过动态袖带参考评估收缩压及夜间下降幅度。",
+        "results": "3 点校准、3 步微调、适应性学习率：逐人均值 SBP RMSE 7.43 mmHg（日间 6.34、夜间 7.96），夜间下降幅度 MAE 4.52 mmHg。5 点设置下最低逐人平均 RMSE 6.63 mmHg；每名受试者动态测量保留率 26%–81%（中位 60%）。未报告 DBP 预测性能。",
+        "conclusion": "可行性证据，不足以证明无参考实时部署或临床准确性。",
+        "takeaway": "用预设校准时段重新评估；比较误差时同时报告可用覆盖率。",
+        "deployment": "回归本身未见输入当次参考 SBP；但研究按 ABPM 时间戳切窗，参考 SBP 用于排除极值和选校准、评估样本。实际端侧工作流须在预设时点校准，独立切窗与质控，并前瞻验证覆盖率和误差。",
+        "leakage": "独立受试者及校准评估样本互斥不能消除回顾性参考依赖：测试日 ABPM 时间戳参与切窗；参考 SBP 用于极值剔除、选校准极值及选部分评估点。未发现当次参考血压用于反归一化的描述。",
+        "evidence_status": "核验出版社全文第 2.1–2.4 节、第 3 节和表 3–5。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-09",
+        "basis": "出版社原文 DOI 与在线日期",
+        "note": "《Sensors》原文首页 DOI 与在线发表日期：2026-12-06；2026-12-09 核实补录。"
       }
     }
   ]
