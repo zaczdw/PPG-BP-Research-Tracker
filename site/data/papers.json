@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-09T00:01:32.658Z",
-  "record_count": 134,
-  "reviewed_count": 134,
+  "generated_at": "2026-12-13T00:04:06.645Z",
+  "record_count": 135,
+  "reviewed_count": 135,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12408,6 +12408,100 @@
         "checked_on": "2026-12-09",
         "basis": "出版社原文 DOI 与在线日期",
         "note": "《Sensors》原文首页 DOI 与在线发表日期：2026-12-06；2026-12-09 核实补录。"
+      }
+    },
+    {
+      "id": "ppgbp-135-improved-inn-par-transfer",
+      "title": "Blood Pressure Measurement Based on an Improved INN-PAR Model and Transfer Learning",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-13",
+      "record_type": "paper",
+      "source": {
+        "venue": "Sensors",
+        "doi": "10.3390/s26237590",
+        "url": "https://www.mdpi.com/1424-8220/26/23/7590",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "transfer learning",
+        "pulse displacement"
+      ],
+      "datasets": [
+        "源域：论文描述为 MIMIC-III 衍生的公开 ICU 数据；125 Hz，8.192 s 段，抽取 10,000 段（8,000 训练、2,000 测试）",
+        "目标域：8 名 20–30 岁大学生，双目相机 15 fps 采集桡动脉位移波，Omron U30 袖带多次读数均值为参考"
+      ],
+      "input_signals": [
+        "源域 PPG 与一阶梯度",
+        "目标域经 VMD/小波去噪和 PCA 的桡动脉位移波与一阶梯度"
+      ],
+      "model_method": "部分可逆编码器结合多尺度卷积与注意力，直接回归血压而不重建完整 ABP 波形；冻结部分层，用带标签的目标域数据微调。",
+      "main_results": "源域 SBP/DBP/MAP MAE 3.97/2.08/2.28 mmHg；目标域微调后为 4.32/2.12/2.34 mmHg（RMSE 5.91/2.91/3.19）。目标域 MAP 是根据参考 SBP/DBP 推算的，不是直接测量。",
+      "calibration": {
+        "type": "supervised target-domain fine-tuning",
+        "points": null,
+        "timing": "离线迁移",
+        "notes": "需要目标域袖带标签；未列明每人微调点数或独立的前瞻校准流程。"
+      },
+      "subject_split": {
+        "status": "source subject-disjoint; target unclear",
+        "notes": "作者称源域训练/测试按人分离；目标域 8 人的微调/测试按人隔离未交代。"
+      },
+      "external_validation": {
+        "status": false,
+        "dataset_or_cohort": "目标域：8 名 20–30 岁大学生，双目相机 15 fps 采集桡动脉位移波，Omron U30 袖带多次读数均值为参考",
+        "notes": "有单独采集的目标域数据，但用于迁移微调，未证实受试者独立的外部验证。"
+      },
+      "deployment": {
+        "level": "retrospective and laboratory feasibility",
+        "judgment": "源域回顾性，目标域小样本迁移，尚未验证临床部署。",
+        "inference_inputs": [
+          "源域 PPG 与一阶梯度",
+          "目标域经 VMD/小波去噪和 PCA 的桡动脉位移波与一阶梯度"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "模型输入为脉搏波及其梯度；目标域迁移需要带袖带标签的样本。未验证跨设备、未见新受试者上的可穿戴连续使用性能。"
+      },
+      "leakage_audit": {
+        "risk_level": "moderate",
+        "abp_bp_denormalization": "未见当次参考 BP 用于反归一化",
+        "abp_bp_alignment": "使用数据集同步 PPG/ABP 构造训练与评估标签；未见在线用参考对齐输入",
+        "abp_bp_windowing": "源域在已同步数据上取 8.192 s 段；未见进一步以 ABP 特征决定切窗",
+        "abp_bp_quality_filtering": "公开源数据预处理按参考 SBP 80–180、DBP 60–130 mmHg 筛选",
+        "target_dependent_calibration": "目标域用袖带标签微调，按人的校准与测试隔离未交代",
+        "window_leakage": "源域按人分离为论文所述；目标域相邻窗隔离与 PCA 拟合范围未报告",
+        "subject_leakage": "作者称源域训练/测试按人分离；目标域 8 人的微调/测试按人隔离未交代。",
+        "notes": "源域按作者所述按人划分，但公开数据预处理已按参考 BP 范围筛选；未见当次参考 BP 用于反归一化。目标域未说明微调和测试是否按人隔离，也未报告 PCA 拟合范围与相邻窗隔离。"
+      },
+      "notes": "出版社原文 2026-11-30 在线；2026-12-13 检索 PubMed 补录，PMID 43177176。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-13",
+      "dataset": [
+        "源域：论文描述为 MIMIC-III 衍生的公开 ICU 数据；125 Hz，8.192 s 段，抽取 10,000 段（8,000 训练、2,000 测试）",
+        "目标域：8 名 20–30 岁大学生，双目相机 15 fps 采集桡动脉位移波，Omron U30 袖带多次读数均值为参考"
+      ],
+      "inference_inputs": [
+        "源域 PPG 与一阶梯度",
+        "目标域经 VMD/小波去噪和 PCA 的桡动脉位移波与一阶梯度"
+      ],
+      "study_summary": {
+        "goal": "评估部分可逆特征编码和选择性微调能否改善跨域血压估计。",
+        "method": "部分可逆编码器结合多尺度卷积与注意力，直接回归血压而不重建完整 ABP 波形；冻结部分层，用带标签的目标域数据微调。",
+        "results": "源域 SBP/DBP/MAP MAE 3.97/2.08/2.28 mmHg；目标域微调后为 4.32/2.12/2.34 mmHg（RMSE 5.91/2.91/3.19）。目标域 MAP 是根据参考 SBP/DBP 推算的，不是直接测量。",
+        "conclusion": "报告的误差支持小样本迁移可行性，不等于临床准确性。",
+        "takeaway": "分开报告源域受试者独立性能和目标域有标签微调性能，不把目标域相机结果当作腕部 PPG 验证。",
+        "deployment": "模型输入为脉搏波及其梯度；目标域迁移需要带袖带标签的样本。未验证跨设备、未见新受试者上的可穿戴连续使用性能。",
+        "leakage": "源域按作者所述按人划分，但公开数据预处理已按参考 BP 范围筛选；未见当次参考 BP 用于反归一化。目标域未说明微调和测试是否按人隔离，也未报告 PCA 拟合范围与相邻窗隔离。",
+        "evidence_status": "核验全文第 2.2–2.4 节、第 3 节与表 3、7。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-13",
+        "basis": "出版社原文 DOI 与在线日期",
+        "note": "出版社原文 2026-11-30 在线；2026-12-13 检索 PubMed 补录，PMID 43177176。"
       }
     }
   ]
