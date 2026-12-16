@@ -28,7 +28,7 @@
       "type": "intermittent",
       "protocol": "卧、坐、立；每种姿势最多 4 次重复",
       "access": "公开数据入口",
-      "use": "同一人的姿势变化、左右手差异；10 秒窗切分须保持受试者隔离",
+      "use": "适合比较同一人的姿势变化与左右手差异；分析时按受试者分组",
       "url": "https://doi.org/10.5281/zenodo.19440421",
       "source": "https://www.nature.com/articles/s41597-026-07915-8",
       "added": "2026-12-16"
@@ -60,7 +60,7 @@
       "type": "intermittent",
       "protocol": "静息短时记录；原文描述袖带测量后获取 PPG 片段",
       "access": "公开下载",
-      "use": "短窗和横断面基线；不能直接跑 10 秒窗",
+      "use": "适合横断面静态比较；无连续血压参考",
       "url": "https://doi.org/10.6084/m9.figshare.5459299",
       "source": "https://www.nature.com/articles/sdata201820",
       "added": "2026-12-16"
@@ -92,7 +92,7 @@
       "type": "intermittent",
       "protocol": "坐姿静息约 10 分钟；手臂约与心脏等高；两款卡片版本",
       "access": "受限申请｜PhysioNet 认证、CITI 培训和 DUA",
-      "use": "人员隔离的 10 秒窗、PPG＋ECG 对比；标签不是同步逐搏血压",
+      "use": "适合比较 PPG 与 PPG＋ECG；袖带标签不是同步逐搏血压",
       "url": "https://physionet.org/content/cardiowave-portable/1.0.0/#access",
       "source": "https://doi.org/10.13026/yasp-vq73",
       "added": "2026-12-16"
@@ -124,7 +124,7 @@
       "type": "intermittent",
       "protocol": "坐姿；公开 MATLAB 文件已标准化、滤波、去尖峰及插值",
       "access": "公开下载｜CC BY 4.0",
-      "use": "可直接做 10 秒窗静态基线；不能评估原始信号质控或跨天变化",
+      "use": "适合静态血压估计；不适合评估原始信号质控或跨天变化",
       "url": "https://data.mendeley.com/datasets/gs7jvwtcgt/1",
       "source": "https://www.sciencedirect.com/science/article/pii/S2352340925010054",
       "added": "2026-12-16"
