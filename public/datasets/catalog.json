@@ -176,6 +176,38 @@
       "url": "https://data.mendeley.com/datasets/8xpbdtctpv/4",
       "source": "https://doi.org/10.20944/preprints202604.1079.v2",
       "added": "2026-12-16"
+    },
+    {
+      "id": "esmaili-kachuee-nbpe",
+      "name": "Non-invasive Blood Pressure Estimation（Esmaili / Kachuee）",
+      "version": "Kaggle v1",
+      "people": "发布版 26 人；论文描述招募 32 人",
+      "site": "左手手指｜530 nm 反射式绿光 PPG",
+      "signals": "PPG、单导联 ECG、胸部心音（PCG）、袖带充放气标记；研究以 1,000 Hz 同步采集",
+      "reference": "Omron M3 对侧上臂袖带间歇 SBP、DBP；袖带压力标记不是连续动脉压",
+      "type": "intermittent",
+      "protocol": "坐姿记录运动后的恢复过程；生理波形与间歇参考读数配对",
+      "access": "公开下载｜Kaggle；许可分类为 Other，使用前核对作者条款",
+      "use": "研究绿光反射式 PPG 与运动后血压恢复；不是 Kachuee 的 MIMIC 衍生有创 ABP 数据",
+      "url": "https://www.kaggle.com/datasets/mkachuee/noninvasivebp",
+      "source": "https://arxiv.org/abs/1812.00544",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "landry-daila-bp",
+      "name": "DailA BP（Landry 等）",
+      "version": "IEEE DataPort 发布版（2021）",
+      "people": "5 名健康成人；首日每人约 6.5 小时，其中 2 人有后续复测",
+      "site": "额部 PPG；连续血压参考在手指",
+      "signals": "额部 PPG、ECG、加速度、体姿、PAT 和压力波形；发布数据 64 Hz",
+      "reference": "Portapres 手指袖带连续无创压力波形；关闭参考设备的时段没有血压数据",
+      "type": "continuous",
+      "protocol": "包含日常活动和标准化动作；仅部分受试者有跨月重复采集",
+      "access": "需订阅｜IEEE DataPort 登录并验证订阅；记录列出 CC BY 4.0",
+      "use": "适合观察同一人日常活动中的血压变化；规模不足以验证人群泛化",
+      "url": "https://doi.org/10.21227/wysp-gt69",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33497346/",
+      "added": "2026-12-17"
     }
   ],
   "checks": [
@@ -198,6 +230,17 @@
       "updated": [],
       "sources": "PhysioNet、Microsoft Research、作者 GitHub、Scientific Data、Zenodo、Mendeley 和 Radboud Data Repository",
       "note": "初版索引 5 套，本日补充核查 6 套，合计收录 11 套既有数据集；收录日期不等同于发布日期。公开下载、申请获取、存档待核和非接触视频分别标注。仅索引，不托管原始信号。"
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "partial",
+      "added": [
+        "esmaili-kachuee-nbpe",
+        "landry-daila-bp"
+      ],
+      "updated": [],
+      "sources": "PhysioNet、Figshare、PubMed 和 Zenodo 公开索引，Kaggle 文件接口，IEEE DataPort 原始记录，作者论文",
+      "note": "补收录两套既有数据，不是当天首发。Kaggle 文件目录与下载响应均已核实；IEEE DataPort 列出数据文件和订阅要求，未登录下载。Zenodo 接口返回 403，Valparaíso 资料的实际下载和许可未核实，暂不收录。"
     }
   ]
 }
