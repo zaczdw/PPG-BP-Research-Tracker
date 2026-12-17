@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T00:04:06.645Z",
-  "record_count": 135,
-  "reviewed_count": 135,
+  "generated_at": "2026-12-17T00:00:54Z",
+  "record_count": 136,
+  "reviewed_count": 136,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12502,6 +12502,97 @@
         "checked_on": "2026-12-13",
         "basis": "出版社原文 DOI 与在线日期",
         "note": "出版社原文 2026-11-30 在线；2026-12-13 检索 PubMed 补录，PMID 43177176。"
+      }
+    },
+    {
+      "id": "ppgbp-136-omnicardio",
+      "title": "A Scalable Autoregressive Foundation Model for Versatile Cardiovascular Signal Generation",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-17",
+      "record_type": "paper",
+      "source": {
+        "venue": "arXiv",
+        "doi": "10.48550/arXiv.2612.24164",
+        "url": "https://arxiv.org/abs/2612.24164",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "ABP waveform",
+        "foundation model"
+      ],
+      "datasets": [
+        "Cuffless BP：ICU 指尖 PPG、ECG、有创 ABP；主要转换基准 125 Hz，20,000 个测试片段。",
+        "PulseDB MIMIC-III 与 VitalDB 用于另一条 ABP 预测实验。"
+      ],
+      "input_signals": [
+        "单路指尖 PPG（Medium-F 转换）"
+      ],
+      "model_method": "用离散波形 token 做自回归生成，微调 Medium-F 用单路指尖 PPG 重建 ABP；表 1 每段用 50 次生成的逐点平均。",
+      "main_results": "单 PPG→ABP 零时移波形 MAE 4.0442、RMSE 5.3067 mmHg；参考波形最优时移 ±80 ms 时 Min MAE/RMSE 3.2588/4.0259 mmHg，不是 SBP/DBP 读数误差。另一个 1.27 mmHg 是既有 ABP 输入预测未来 MAP。",
+      "calibration": {
+        "type": "task-specific supervised fine-tuning",
+        "points": null,
+        "timing": "离线",
+        "notes": "未见当次或个人袖带校准；任务级监督微调用 ABP 标签。"
+      },
+      "subject_split": {
+        "status": "segment-level random; subject overlap not excluded",
+        "notes": "Cuffless BP 的 4 秒段随机划分（265,581 训练、各 20,000 验证和测试），未证明受试者或相邻片段隔离。PulseDB 分人设置不是这一转换基准。"
+      },
+      "external_validation": {
+        "status": false,
+        "dataset_or_cohort": "VitalDB / WESAD（不同任务）",
+        "notes": "VitalDB 外部实验是 ABP→未来 ABP/MAP；WESAD 腕部外部实验是 PPG→ECG，均不是外部 PPG→BP 验证。"
+      },
+      "deployment": {
+        "level": "retrospective benchmark",
+        "judgment": "未验证腕部连续测压或实时部署。",
+        "inference_inputs": [
+          "PPG（Medium-F 转换）"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "表 1 Medium-F 的推理输入是 PPG，无需当次参考 BP；50 次生成均值及 ICU 测试不能证明腕部实时部署。"
+      },
+      "leakage_audit": {
+        "risk_level": "high",
+        "abp_bp_denormalization": "ABP 用固定 (x−100)/50 缩放，未见逐段引用当前参考值。",
+        "abp_bp_alignment": "Min 指标以真实 ABP 事后选 ±80 ms 时移；零时移误差另报。",
+        "abp_bp_windowing": "原基准同步配对片段；原始切窗是否由 ABP 波形决定未确认。",
+        "abp_bp_quality_filtering": "ABP 参与熵阈值筛选，评估限于通过筛选的参考片段。",
+        "target_dependent_calibration": "未见当次或个人袖带校准；任务级监督微调用 ABP 标签。",
+        "window_leakage": "按片段随机划分，未证实相邻或重叠段隔离。",
+        "subject_leakage": "Cuffless BP 的 4 秒段随机划分（265,581 训练、各 20,000 验证和测试），未证明受试者或相邻片段隔离。PulseDB 分人设置不是这一转换基准。",
+        "notes": "零时移指标与参考选时移指标分开；参考参与样本筛选，主要基准按段随机划分。"
+      },
+      "notes": "arXiv v1，2026-12-15 提交，2026-12-17 检索收录；核验表 1、方法及图 5。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-17",
+      "dataset": [
+        "Cuffless BP：ICU 指尖 PPG、ECG、有创 ABP；主要转换基准 125 Hz，20,000 个测试片段。",
+        "PulseDB MIMIC-III 与 VitalDB 用于另一条 ABP 预测实验。"
+      ],
+      "inference_inputs": [
+        "PPG（Medium-F 转换）"
+      ],
+      "study_summary": {
+        "goal": "用同一生成模型完成心血管波形补全、转换与预测。",
+        "method": "用离散波形 token 做自回归生成，微调 Medium-F 用单路指尖 PPG 重建 ABP；表 1 每段用 50 次生成的逐点平均。",
+        "results": "单 PPG→ABP 零时移波形 MAE 4.0442、RMSE 5.3067 mmHg；参考波形最优时移 ±80 ms 时 Min MAE/RMSE 3.2588/4.0259 mmHg，不是 SBP/DBP 读数误差。另一个 1.27 mmHg 是既有 ABP 输入预测未来 MAP。",
+        "conclusion": "回顾性波形基准结果不能视作独立受试者腕部无袖带测压性能。",
+        "takeaway": "比较时优先看零时移误差，并明确 ABP 是否是推理输入。",
+        "deployment": "表 1 Medium-F 的推理输入是 PPG，无需当次参考 BP；50 次生成均值及 ICU 测试不能证明腕部实时部署。",
+        "leakage": "零时移指标与参考选时移指标分开；参考参与样本筛选，主要基准按段随机划分。",
+        "evidence_status": "已核验预印本全文表 1、方法及图 5。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-17",
+        "basis": "arXiv v1 提交历史",
+        "note": "arXiv v1，2026-12-15 提交，2026-12-17 检索收录；核验表 1、方法及图 5。"
       }
     }
   ]
