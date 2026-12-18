@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "generated_at": "2026-12-18T00:00:00Z",
-  "record_count": 137,
-  "reviewed_count": 137,
+  "record_count": 138,
+  "reviewed_count": 138,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12685,6 +12685,107 @@
         "checked_on": "2026-12-18",
         "basis": "arXiv v1 提交历史",
         "note": "arXiv v1 于 2026-12-16 提交，12-18 检索收录；核验图 1、方法及补充表 10。"
+      }
+    },
+    {
+      "id": "ppgbp-138-alysis-treatment-response",
+      "title": "Tracking Antihypertensive Treatment Response using Cuffless Blood Pressure Measurement Without Individual Calibration",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-19",
+      "record_type": "paper",
+      "source": {
+        "venue": "medRxiv",
+        "doi": "10.64898/2026.12.15.26370506",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.12.15.26370506v1.full.pdf",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "wearable",
+        "treatment tracking",
+        "calibration-free"
+      ],
+      "datasets": [
+        "开发数据：953 条静息记录、150 条跑步机步行记录。",
+        "双中心前瞻验证：80 人纳入、71 人前后配对、53 人进入主要分析；双观察者听诊及24小时ABPM为参考。"
+      ],
+      "input_signals": [
+        "腕部 PPG",
+        "腕部电信号",
+        "惯性信号",
+        "年龄、身高、体重"
+      ],
+      "model_method": "固定 Alysis-001 算法，以多模态脉搏特征与人口学信息估压；按 PPG 与运动信号筛选可分析心搏。",
+      "main_results": "五周变化误差（均值±SD）53 人：SBP +0.66±4.12、DBP +0.29±3.70 mmHg（r=0.96/0.92）；71 人：+1.73±6.77 / +0.33±5.41 mmHg。",
+      "calibration": {
+        "type": "demographic calibration only",
+        "points": 0,
+        "timing": "无",
+        "notes": "无个体袖带校准；使用年龄、身高、体重。"
+      },
+      "subject_split": {
+        "status": true,
+        "notes": "论文声明验证受试者不与开发集重叠，验证数据未用于训练或更新。"
+      },
+      "external_validation": {
+        "status": true,
+        "dataset_or_cohort": "两中心治疗前瞻队列",
+        "notes": "双中心五周治疗前后变化验证；不是短时动态或逐搏血压验证。"
+      },
+      "deployment": {
+        "level": "strong-conditional",
+        "judgment": "真实腕戴五周变化验证",
+        "inference_inputs": [
+          "腕部 PPG",
+          "腕部电信号",
+          "惯性信号",
+          "年龄、身高、体重"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "腕部数据上传云端处理；无需该个体当次袖带输入，未验证离线端侧或纯 PPG 输出。"
+      },
+      "leakage_audit": {
+        "risk_level": "low",
+        "abp_bp_denormalization": "未描述输出还原细节；非 ABP 波形任务。",
+        "abp_bp_alignment": "诊室参考听诊后取同侧腕部静息估值；访视级取最后两对有效值均值。",
+        "abp_bp_windowing": "PPG 检搏，按 IMU 强度选择静息心搏。",
+        "abp_bp_quality_filtering": "腕部信号完整性和 IMU 决定可分析性；参考听诊一致性用于主要分析纳入。",
+        "target_dependent_calibration": "无个体袖带校准；使用年龄、身高、体重。",
+        "window_leakage": "固定算法独立前瞻验证，并非随机切窗分割。",
+        "subject_leakage": "论文声明验证受试者不与开发集重叠，验证数据未用于训练或更新。",
+        "notes": "听诊与 ABPM 用于对照和配对，评估人员分离；未见参考 BP 进入估压。"
+      },
+      "notes": "medRxiv v1 于 2026-12-16 发布，未同行评审；核验方法和结果。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-19",
+      "dataset": [
+        "开发数据：953 条静息记录、150 条跑步机步行记录。",
+        "双中心前瞻验证：80 人纳入、71 人前后配对、53 人进入主要分析；双观察者听诊及24小时ABPM为参考。"
+      ],
+      "inference_inputs": [
+        "腕部 PPG",
+        "腕部电信号",
+        "惯性信号",
+        "年龄、身高、体重"
+      ],
+      "study_summary": {
+        "goal": "检验无个体袖带校准的腕戴算法能否追踪降压治疗前后变化。",
+        "method": "固定 Alysis-001 算法，以多模态脉搏特征与人口学信息估压；按 PPG 与运动信号筛选可分析心搏。",
+        "results": "五周变化误差（均值±SD）53 人：SBP +0.66±4.12、DBP +0.29±3.70 mmHg（r=0.96/0.92）；71 人：+1.73±6.77 / +0.33±5.41 mmHg。",
+        "conclusion": "观察到较小的治疗前后平均变化误差；不代表每次血压读数准确。",
+        "takeaway": "同时比较 53 人主要分析与 71 人扩展结果，区分五周变化误差、绝对读数误差及短时追踪。",
+        "deployment": "腕部数据上传云端处理；无需该个体当次袖带输入，未验证离线端侧或纯 PPG 输出。",
+        "leakage": "听诊与 ABPM 用于对照和配对，评估人员分离；未见参考 BP 进入估压。",
+        "evidence_status": "medRxiv v1 于 2026-12-16 发布，未同行评审；核验方法和结果。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-19",
+        "basis": "medRxiv v1 发布日期",
+        "note": "medRxiv v1 于 2026-12-16 发布，未同行评审；核验方法和结果。"
       }
     }
   ]
