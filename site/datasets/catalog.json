@@ -208,6 +208,22 @@
       "url": "https://doi.org/10.21227/wysp-gt69",
       "source": "https://pubmed.ncbi.nlm.nih.gov/33497346/",
       "added": "2026-12-17"
+    },
+    {
+      "id": "li-finger-ecg-ppg",
+      "name": "Li 等｜同步指尖 ECG 与双波长 PPG",
+      "version": "v1（2026-03-03）",
+      "people": "148 人；444 条波形记录、148 人有静息血压标签",
+      "site": "左食指指尖｜反射式红光 660 nm / 红外 940 nm；手指接触式 ECG",
+      "signals": "同步单导 ECG、红光及红外 PPG，250 Hz；有原始和滤波 CSV",
+      "reference": "Myriad EMP10 间歇袖带 SBP / DBP；仅静息有血压标签，运动后无血压参考",
+      "type": "intermittent",
+      "protocol": "静息、轻度与中等运动后的坐位恢复；三种状态各采集一条约 3 分钟的同步波形",
+      "access": "公开下载（CC BY 4.0；官方 ZIP 约 643 MB）",
+      "use": "静息指尖 PPG 与袖带配对验证；不能把静息标签赋给运动后片段，也不能用于验证运动后血压趋势",
+      "url": "https://data.mendeley.com/datasets/pz2zzr8vhm/1",
+      "source": "https://doi.org/10.3390/data11070155",
+      "added": "2026-12-18"
     }
   ],
   "checks": [
@@ -241,6 +257,16 @@
       "updated": [],
       "sources": "PhysioNet、Figshare、PubMed 和 Zenodo 公开索引，Kaggle 文件接口，IEEE DataPort 原始记录，作者论文",
       "note": "补收录两套既有数据，不是当天首发。Kaggle 文件目录与下载响应均已核实；IEEE DataPort 列出数据文件和订阅要求，未登录下载。Zenodo 接口返回 403，Valparaíso 资料的实际下载和许可未核实，暂不收录。"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "partial",
+      "added": [
+        "li-finger-ecg-ppg"
+      ],
+      "updated": [],
+      "sources": "Mendeley Data 页面及官方 ZIP 端点、Data 原始论文、PhysioNet 公开索引、PubMed、Crossref、Figshare 和 Zenodo",
+      "note": "补收录 3 月已发布的指尖 ECG/PPG 数据；官方 ZIP 少量字节测试返回 206，未下载整包。原始论文确认血压仅静息测量。Figshare 与 Zenodo 接口返回 403，未完成这些索引的全面核查；WF-PPG 暂待下载验证。"
     }
   ]
 }
