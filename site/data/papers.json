@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T00:00:54Z",
-  "record_count": 136,
-  "reviewed_count": 136,
+  "generated_at": "2026-12-18T00:00:00Z",
+  "record_count": 137,
+  "reviewed_count": 137,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12593,6 +12593,98 @@
         "checked_on": "2026-12-17",
         "basis": "arXiv v1 提交历史",
         "note": "arXiv v1，2026-12-15 提交，2026-12-17 检索收录；核验表 1、方法及图 5。"
+      }
+    },
+    {
+      "id": "ppgbp-137-cardioquery",
+      "title": "CardioQuery: A query-driven cardiovascular foundation model unifying waveform prediction and representation transfer",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-18",
+      "record_type": "paper",
+      "source": {
+        "venue": "arXiv",
+        "doi": "10.48550/arXiv.2612.26470",
+        "url": "https://arxiv.org/abs/2612.26470",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "ABP waveform",
+        "foundation model"
+      ],
+      "datasets": [
+        "MIMIC-III-WDB、VitalDB 提供 ECG、PPG 和有创 ABP；MIMIC-IV-ECG 与 CODE-15% 提供多导 ECG 预训练。",
+        "独立受试者 VitalDB 读数测试：258 人、1,550 段。"
+      ],
+      "input_signals": [
+        "单路 PPG（波形和直接血压两个任务）",
+        "ECG+PPG（对照波形任务）"
+      ],
+      "model_method": "查询条件 Transformer 重建目标波形；波形可直接使用预训练权重，直接 BP 回归则冻结编码器、用训练集拟合线性头。",
+      "main_results": "117M 在预训练验证集的单 PPG→ABP 波形 MAE 12.41 mmHg、PCC 0.881；ECG+PPG 波形 MAE 10.70 mmHg。VitalDB 51M 单 PPG 线性头 SBP/DBP/MAP MAE 13.742/8.855/10.137 mmHg，标签由有创 ABP 窗的第 95、第 5 百分位及均值得出。",
+      "calibration": {
+        "type": "uncalibrated native inference; separate supervised patient adaptation",
+        "points": null,
+        "timing": "独立实验",
+        "notes": "单 PPG 波形结果未做个体校准；另在联合 ECG+PPG 条件下使用同一患者的独立 ABP 片段更新权重。"
+      },
+      "subject_split": {
+        "status": "patient-/case-level split reported",
+        "notes": "论文报告按患者或病例划分预训练训练/验证集；下游 VitalDB 的受试者与预训练隔离，任务比较按受试者留出。"
+      },
+      "external_validation": {
+        "status": false,
+        "dataset_or_cohort": "VitalDB（同来源留出受试者）",
+        "notes": "外部 Chapman、LUDB 是 ECG 导联重建，不是端到端腕部 PPG→BP 验证。"
+      },
+      "deployment": {
+        "level": "retrospective benchmark",
+        "judgment": "未验证腕部连续测压或实时部署。",
+        "inference_inputs": [
+          "PPG（单路条件）"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "单路 PPG 重建无需当次 ABP；直接估压用预训练特征及训练过的线性头。未核实可下载权重或腕部实时验证。"
+      },
+      "leakage_audit": {
+        "risk_level": "medium",
+        "abp_bp_denormalization": "固定逆变换：原生输出 25x+80；任务适配基准 50x+100。",
+        "abp_bp_alignment": "在同一记录的时间轴配对，学习跨模态延迟；未见按测试 ABP 选择事后时移。",
+        "abp_bp_windowing": "按原记录时间轴取段，不按参考 ABP 峰谷切窗；4 秒对照任务沿用原 8 秒段预处理。",
+        "abp_bp_quality_filtering": "需有可用参考 ABP；直接 BP 端点要求有限参考值。",
+        "target_dependent_calibration": "单 PPG 原生波形不校准；同人参考 ABP 微调为单独实验。",
+        "window_leakage": "同源部分窗重叠；论文报告训练、验证按患者或病例分隔。个体微调移除重叠窗后再划分。",
+        "subject_leakage": "论文报告按患者或病例划分预训练训练/验证集；下游 VitalDB 的受试者与预训练隔离，任务比较按受试者留出。",
+        "notes": "ABP 参与监督、配对资格和标签；以固定常数还原压力，未见用参考 ABP 做事后最优时移。"
+      },
+      "notes": "arXiv v1 于 2026-12-16 提交，12-18 检索收录；核验图 1、方法及补充表 10。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-18",
+      "dataset": [
+        "MIMIC-III-WDB、VitalDB 提供 ECG、PPG 和有创 ABP；MIMIC-IV-ECG 与 CODE-15% 提供多导 ECG 预训练。",
+        "独立受试者 VitalDB 读数测试：258 人、1,550 段。"
+      ],
+      "inference_inputs": [
+        "PPG（单路条件）"
+      ],
+      "study_summary": {
+        "goal": "统一心血管波形重建及血压等下游任务。",
+        "method": "查询条件 Transformer 重建目标波形；波形可直接使用预训练权重，直接 BP 回归则冻结编码器、用训练集拟合线性头。",
+        "results": "117M 在预训练验证集的单 PPG→ABP 波形 MAE 12.41 mmHg、PCC 0.881；ECG+PPG 波形 MAE 10.70 mmHg。VitalDB 51M 单 PPG 线性头 SBP/DBP/MAP MAE 13.742/8.855/10.137 mmHg，标签由有创 ABP 窗的第 95、第 5 百分位及均值得出。",
+        "conclusion": "较高波形相关不代表较低绝对误差；不能跨不同基准与 OmniCardio 排名。",
+        "takeaway": "分开核对波形与读数 MAE，以及是否依赖测试个体参考值。",
+        "deployment": "单路 PPG 重建无需当次 ABP；直接估压用预训练特征及训练过的线性头。未核实可下载权重或腕部实时验证。",
+        "leakage": "ABP 参与监督、配对资格和标签；以固定常数还原压力，未见用参考 ABP 做事后最优时移。",
+        "evidence_status": "已核验作者预印本图 1、方法与补充表 10。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-18",
+        "basis": "arXiv v1 提交历史",
+        "note": "arXiv v1 于 2026-12-16 提交，12-18 检索收录；核验图 1、方法及补充表 10。"
       }
     }
   ]
