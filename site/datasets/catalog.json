@@ -224,6 +224,22 @@
       "url": "https://data.mendeley.com/datasets/pz2zzr8vhm/1",
       "source": "https://doi.org/10.3390/data11070155",
       "added": "2026-12-18"
+    },
+    {
+      "id": "carlson-bed-bcg",
+      "name": "Bed-Based Ballistocardiography Dataset（Carlson 等）",
+      "version": "IEEE DataPort 原始发布（2020；目录更新于 2025）",
+      "people": "40 名成人",
+      "site": "指端 PPG；床载传感器采集 BCG；手指袖带测参考血压",
+      "signals": "PPG、ECG、床载 BCG、呼吸和压力波形；原始采集 1 kHz，MAT 包同时含预处理数据",
+      "reference": "Finometer PRO 手指袖带连续无创压力，重建肱动脉压力波形（reBAP）；不是有创 ABP。原始 reBAP 规格为 100 mmHg/V",
+      "type": "continuous",
+      "protocol": "同步采集；原始 Finometer 波形存在设备延迟，作者的预处理版做了校正；使用原始数据时需核对时轴",
+      "access": "公开入口｜IEEE DataPort 列出 2.09 GB MAT 数据压缩包；文件区注明登录免费 IEEE 账号即可，不要求会员（未登录实下）；CC BY 4.0",
+      "use": "适合用连续无创参考做指端 PPG／BCG 波形及血压变化验证；不是腕带数据",
+      "url": "https://ieee-dataport.org/open-access/bed-based-ballistocardiography-dataset#files",
+      "source": "https://doi.org/10.3390/s21010156",
+      "added": "2026-12-19"
     }
   ],
   "checks": [
@@ -267,6 +283,16 @@
       "updated": [],
       "sources": "Mendeley Data 页面及官方 ZIP 端点、Data 原始论文、PhysioNet 公开索引、PubMed、Crossref、Figshare 和 Zenodo",
       "note": "补收录 3 月已发布的指尖 ECG/PPG 数据；官方 ZIP 少量字节测试返回 206，未下载整包。原始论文确认血压仅静息测量。Figshare 与 Zenodo 接口返回 403，未完成这些索引的全面核查；WF-PPG 暂待下载验证。"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "partial",
+      "added": [
+        "carlson-bed-bcg"
+      ],
+      "updated": [],
+      "sources": "IEEE DataPort 原始目录及作者 Sensors 论文、PhysioNet、PubMed、Crossref、DataCite、Figshare、Zenodo",
+      "note": "补收录既有床载 BCG 数据，原始记录 DOI 10.21227/77hc-py84。IEEE DataPort 文件区提供免费账号登录入口及压缩包，未实际登录下载；第三方 Figshare 基准处理版未核实下载，不列为已验证入口。Figshare/Zenodo 接口 403，WF-PPG 等候选未核实；这不代表相关存储库零命中。"
     }
   ]
 }
