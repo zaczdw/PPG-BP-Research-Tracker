@@ -71,7 +71,7 @@
       "version": "1.1.0",
       "people": "22 名健康人，66 段活动记录",
       "site": "同一手指上两个相邻位置｜多波长",
-      "signals": "多波长 PPG、ECG、加速度、陀螺仪、接触压力和温度",
+      "signals": "多波长 PPG、ECG、加速度、陀螺仪、接触压力和温度；公开 WFDB 波形时间轴 500 Hz（核对多名受试者的坐姿和跑步文件头）",
       "reference": "袖带 SBP、DBP，只在各活动前后测量",
       "type": "intermittent",
       "protocol": "坐姿、原地走、跑步",
@@ -293,6 +293,16 @@
       "updated": [],
       "sources": "IEEE DataPort 原始目录及作者 Sensors 论文、PhysioNet、PubMed、Crossref、DataCite、Figshare、Zenodo",
       "note": "补收录既有床载 BCG 数据，原始记录 DOI 10.21227/77hc-py84。IEEE DataPort 文件区提供免费账号登录入口及压缩包，未实际登录下载；第三方 Figshare 基准处理版未核实下载，不列为已验证入口。Figshare/Zenodo 接口 403，WF-PPG 等候选未核实；这不代表相关存储库零命中。"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "partial",
+      "added": [],
+      "updated": [
+        "pulse-transit-time-ppg"
+      ],
+      "sources": "PhysioNet 公开索引与 WFDB 文件头、PubMed、Crossref、DataCite、Figshare、Zenodo",
+      "note": "未核实到可新增的数据集；补注 Pulse Transit Time PPG v1.1.0 发布文件的波形时间轴采样率（s1_sit、s1_run、s22_sit 均为 500 Hz），不代表各传感器的独立原始采样率。WF-PPG 的作者仓库可访问单个示例，但 Figshare DOI 落地页及接口均返回 403，未核实全量下载，暂不收录。Zenodo 接口也返回 403；这些来源未全面覆盖。"
     }
   ]
 }
