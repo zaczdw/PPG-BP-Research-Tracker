@@ -240,6 +240,22 @@
       "url": "https://ieee-dataport.org/open-access/bed-based-ballistocardiography-dataset#files",
       "source": "https://doi.org/10.3390/s21010156",
       "added": "2026-12-19"
+    },
+    {
+      "id": "wf-ppg",
+      "name": "WF-PPG（腕部与指尖双部位）",
+      "version": "Figshare v1（2025-02）",
+      "people": "27 名受试者，每人 6 轮",
+      "site": "同侧手腕与指尖反射式 PPG；腕部施加并测量接触压力",
+      "signals": "腕部与指尖各 3 路 PPG（绿、红、红外），采集 128 Hz；腕部接触压力 80 Hz、胸带 ECG 130 Hz、指夹 SpO₂ 0.25 Hz；发布的同步波形重采样至 100 Hz",
+      "reference": "每轮开始前用 Omron Complete 测左上臂袖带 SBP／DBP；每轮只有一组间歇血压，不是连续压力波形",
+      "type": "intermittent",
+      "protocol": "坐姿静息；逐轮调高腕部接触压力，每轮计划录制 4 分钟；部分低质量段已剔除",
+      "access": "公开下载（Figshare ZIP，约 384 MB，CC BY 4.0）；已核实下载端点可返回 ZIP 字节",
+      "use": "适合分析接触压力对腕部波形形态的影响，或比较同侧腕部与指尖；袖带不能用于逐搏血压验证",
+      "url": "https://ndownloader.figshare.com/files/50956401",
+      "source": "https://doi.org/10.1038/s41597-025-04453-7",
+      "added": "2026-12-21"
     }
   ],
   "checks": [
@@ -303,6 +319,16 @@
       ],
       "sources": "PhysioNet 公开索引与 WFDB 文件头、PubMed、Crossref、DataCite、Figshare、Zenodo",
       "note": "未核实到可新增的数据集；补注 Pulse Transit Time PPG v1.1.0 发布文件的波形时间轴采样率（s1_sit、s1_run、s22_sit 均为 500 Hz），不代表各传感器的独立原始采样率。WF-PPG 的作者仓库可访问单个示例，但 Figshare DOI 落地页及接口均返回 403，未核实全量下载，暂不收录。Zenodo 接口也返回 403；这些来源未全面覆盖。"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "partial",
+      "added": [
+        "wf-ppg"
+      ],
+      "updated": [],
+      "sources": "Figshare 官方文件 API 与 ZIP 端点、Scientific Data 原文、PhysioNet、PubMed、Crossref、DataCite、Zenodo",
+      "note": "补收录 2025 年已公开的 WF-PPG（数据 DOI 10.6084/m9.figshare.27011998.v1）。Figshare 官方文件目录确认 CC BY 4.0，下载端点小范围读取返回 206 和 ZIP 文件签名，未下载整包。DataCite 新索引有一项手机 PPG 数据但只验证 HRV，不纳入。Zenodo 接口仍返回 403，未核实 Valparaíso 文件。"
     }
   ]
 }
