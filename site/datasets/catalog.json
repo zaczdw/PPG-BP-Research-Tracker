@@ -256,6 +256,22 @@
       "url": "https://ndownloader.figshare.com/files/50956401",
       "source": "https://doi.org/10.1038/s41597-025-04453-7",
       "added": "2026-12-21"
+    },
+    {
+      "id": "valparaiso-finapres-nova",
+      "name": "Valparaíso Finapres NOVA（Glaría 等）",
+      "version": "Zenodo v1（2016-12）",
+      "people": "2 名健康受试者（公开存档）；4 个 MAT 文件不是 4 人",
+      "site": "右手、足部 PPG；光学几何在发布说明中未确认",
+      "signals": "同步右手与足部 PPG、ECG、压力波形与握力动作标记；公开文件采样率与完整通道映射未核实",
+      "reference": "Finapres NOVA 容积夹法连续无创指动脉压力波形，不是侵入式 ABP 或间歇上臂袖带值",
+      "type": "continuous",
+      "protocol": "包含有标记的等长握力动作；公开样本的会话与受试者映射须核实",
+      "access": "Zenodo 免登录公开下载，CC BY 4.0；共 4 个 MAT 文件，约 19.2 MB；已下载并校验其中 VI02.mat",
+      "use": "可用作握力扰动下 PPG→连续压力波形的探索性测试；先核实通道顺序、单位与时间轴。仅两人，不能做群体验证",
+      "url": "https://zenodo.org/records/202597",
+      "source": "https://doi.org/10.5281/zenodo.202597",
+      "added": "2026-12-22"
     }
   ],
   "checks": [
@@ -329,6 +345,16 @@
       "updated": [],
       "sources": "Figshare 官方文件 API 与 ZIP 端点、Scientific Data 原文、PhysioNet、PubMed、Crossref、DataCite、Zenodo",
       "note": "补收录 2025 年已公开的 WF-PPG（数据 DOI 10.6084/m9.figshare.27011998.v1）。Figshare 官方文件目录确认 CC BY 4.0，下载端点小范围读取返回 206 和 ZIP 文件签名，未下载整包。DataCite 新索引有一项手机 PPG 数据但只验证 HRV，不纳入。Zenodo 接口仍返回 403，未核实 Valparaíso 文件。"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "partial",
+      "added": [
+        "valparaiso-finapres-nova"
+      ],
+      "updated": [],
+      "sources": "Zenodo 官方文件页及浏览器下载、DataCite、PhysioNet、Figshare、PubMed、Crossref",
+      "note": "补收录 2016 年的 Valparaíso 数据（10.5281/zenodo.202597）。官方文件区列出四个 MAT 文件；VI02.mat 免登录下载成功，校验和匹配，未把文件数当作人数。样本为 13 列，不能直接把页面的信号列表当作完整列映射。Zenodo 广域检索 API 仍返回 403，未全面覆盖；个别记录可经官网文件页核实。其他候选为既有条目、心率验证或模型与预测产物，未核实到另一个可取的原始无创血压数据集。"
     }
   ]
 }
