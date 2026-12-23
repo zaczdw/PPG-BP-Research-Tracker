@@ -272,6 +272,22 @@
       "url": "https://zenodo.org/records/202597",
       "source": "https://doi.org/10.5281/zenodo.202597",
       "added": "2026-12-22"
+    },
+    {
+      "id": "mcd-rppg",
+      "name": "MCD-rPPG（Egorov 等）",
+      "version": "ACM MM 2025；Hugging Face 当前版 bf59b3c",
+      "people": "600 名成年人；2 种状态 × 3 相机，共 3600 段视频（非 3600 人）",
+      "site": "指部接触式 PPG（Eldar；波长/光学几何未确认）＋面部三视角视频；另采 ECG",
+      "signals": "指部 PPG 100 Hz、ECG、三相机 RGB 视频（24/30 fps）、人口学与生理指标；PPG 原始与同步文件均列出",
+      "reference": "AND UA-911BT-C 上臂自动袖带的 SBP/DBP，每种状态先测血压、再采视频与 PPG；非连续压力波形，不是逐搏同步标签",
+      "type": "intermittent",
+      "protocol": "静息和 30 秒内 15 次深蹲后各一次测量；每次视频与 PPG 约 3 分钟，先测血压等指标，随后采 PPG；ECG 并非确认与 PPG 逐样本同步",
+      "access": "作者 Hugging Face 仓库公开且不需申请，CC BY 4.0；视频等共约 135 GB，可单独下载 PPG/ECG 与标签 CSV；核实文件可访问及 CSV 表头血压字段，不下载视频或个人记录",
+      "use": "可用作指部 PPG 与间歇袖带血压、静息/运动后跨状态研究；血压非采集期间连续标注，运动恢复时注意时间差；人脸视频涉及隐私，使用遵守伦理与授权",
+      "url": "https://huggingface.co/datasets/kyegorov/mcd_rppg",
+      "source": "https://arxiv.org/html/2508.17924v1",
+      "added": "2026-12-23"
     }
   ],
   "checks": [
@@ -355,6 +371,16 @@
       "updated": [],
       "sources": "Zenodo 官方文件页及浏览器下载、DataCite、PhysioNet、Figshare、PubMed、Crossref",
       "note": "补收录 2016 年的 Valparaíso 数据（10.5281/zenodo.202597）。官方文件区列出四个 MAT 文件；VI02.mat 免登录下载成功，校验和匹配，未把文件数当作人数。样本为 13 列，不能直接把页面的信号列表当作完整列映射。Zenodo 广域检索 API 仍返回 403，未全面覆盖；个别记录可经官网文件页核实。其他候选为既有条目、心率验证或模型与预测产物，未核实到另一个可取的原始无创血压数据集。"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "partial",
+      "added": [
+        "mcd-rppg"
+      ],
+      "updated": [],
+      "sources": "作者论文及 Hugging Face 文件目录/下载端点、PhysioNet、PubMed、Crossref、DataCite、Figshare、Zenodo",
+      "note": "补收录 MCD-rPPG（ACM MM 2025，2026 年作者仓库公开版）：原始 PPG 与 ECG 的下载端点返回 200，db.csv 小范围请求 206，表头含 upper_ap、lower_ap；未读取个人记录。Figshare 新条目是接触压力综述 PDF、并非原始数据。Finger-PIP 仅有脉搏替代波形及特征点，无独立参考血压。Crossref 新双高度 PPG 论文录用稿未确认数据发布；PubMed/DataCite 日期检索无命中。Zenodo 接口返回 400/403，广域检索不完整。"
     }
   ]
 }
