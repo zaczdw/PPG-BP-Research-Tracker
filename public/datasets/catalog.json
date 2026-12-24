@@ -100,17 +100,17 @@
     {
       "id": "mission1bp-gmu-kime",
       "name": "MISSION1BP-GMU-KIME",
-      "version": "Zenodo 数据记录",
-      "people": "1,000 名成人；训练 900、测试 100",
+      "version": "Zenodo 数据记录（2026-08-18；12-24 复核）",
+      "people": "可申请存档 1,000 名成人；训练 900、测试 100。2026-12-23 v2 论文研究招募5,190人、纵向完成177人；未确认扩大存档可申请人数",
       "site": "腕部多光谱可穿戴",
       "signals": "16 路 PPG（红外、红、绿、蓝）和单导联 ECG，500 Hz；三轴加速度 100 Hz",
       "reference": "两次上臂振荡袖带读数之间采 1 分钟，取前后读数平均作标签",
       "type": "intermittent",
       "protocol": "每人 4–5 轮；官方训练与测试受试者分开",
-      "access": "受限申请｜Zenodo 提供申请表和 DUA，不是原始数据直链",
-      "use": "大样本腕部、多波长比较；段级平均值不能当作逐搏参考",
+      "access": "受限申请｜Zenodo 提供申请表及 DUA；仅批准的科研项目、非商业、非诊断用途，禁止未经同意再分发及合并其他数据；非原始直链",
+      "use": "大样本腕部、多波长比较；段级平均值不是逐搏参考。v2 论文的六周队列和采集流程不能视作当前 1,000 人存档已含的数据",
       "url": "https://zenodo.org/records/21974809",
-      "source": "https://doi.org/10.21203/rs.3.rs-9176759/v1",
+      "source": "https://www.researchsquare.com/article/rs-9176759/v2",
       "added": "2026-12-16"
     },
     {
@@ -288,6 +288,38 @@
       "url": "https://huggingface.co/datasets/kyegorov/mcd_rppg",
       "source": "https://arxiv.org/html/2508.17924v1",
       "added": "2026-12-23"
+    },
+    {
+      "id": "crhe-long-term",
+      "name": "CRHE（复旦双 24 小时 PPG-BP）",
+      "version": "作者 GitHub 当前版（树 298c6c8c，2026-12-24 核查）",
+      "people": "研究文档 30 名老年参与者；当前数据目录 29 人（独立人员目录）",
+      "site": "手指佩戴式传感器（具体光路未核实）",
+      "signals": "绿色、红光、红外 PPG；CSV 分段波形每条 320 个信号字段，原始采样率、预处理未核实；无 ECG 确认",
+      "reference": "两次独立 24 小时记录中的动态上臂袖带血压（ABPM）；每个波形条目关联 SBP/DBP、时间及昼夜节律分类，配对时间差未核实",
+      "type": "intermittent",
+      "protocol": "作者论文描述双 24 小时采集；当前目录按个人、3 波长和 train/valid/test 存放，共 261 个 CSV，不等于 261 人；划分的时间边界需独立审计",
+      "access": "公开下载｜作者 GitHub MIT（README 确认）；CSV 端点已核实 206；IEEE DataPort DOI 10.21227/bgnp-xs19（该存档标 CC BY 4.0）",
+      "use": "适合老年人个体化、跨日稳定性和昼夜节律估压验证；发布的是分段波形，不是已确认完整 48 小时原始连续波形；ABPM 不是连续 BP 参考",
+      "url": "https://github.com/FDU-Bio-Monitoring/CRHE-Long-Term-PPG-BP-Dataset",
+      "source": "https://doi.org/10.1109/JBHI.2026.3740802",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "bp4d-plus",
+      "name": "BP4D+ / MMSE（Binghamton）",
+      "version": "2016 年原始发布版（不含后续扩展 BP4D++）",
+      "people": "140 名参与者（58 男、82 女；18–66 岁）",
+      "site": "面部非接触 RGB 影像；连续参考：食指/中指指套、上臂袖带校准",
+      "signals": "同步 2D RGB 面部视频、3D 动态面部模型与热成像（25 fps），呼吸、皮电及血压波形（生理信号 1,000 Hz）；rPPG 需从面部视频提取，未确认另有接触式 PPG 或 ECG",
+      "reference": "Biopac NIBP100D 连续无创指套血压；上臂袖带校准，含血压波形及衍生 SBP/DBP",
+      "type": "continuous",
+      "protocol": "每人 10 项情绪诱导任务，含冷加压、访谈等；参与者与任务内多记录不能拆分为独立受试者",
+      "access": "机构许可申请｜作者官网 Requesting Data (BP4D+)：申请者和机构科研管理负责人签署协议，通常非营利研究；完成后按要求寄移动硬盘拷贝（压缩后小于 6 TB）。商业用途需另行咨询校方技术转移部门；未申请或下载",
+      "use": "适合面部 rPPG→连续无创压力波形与情绪/冷加压变化验证；不是接触式 PPG 数据集。许可及存储有成本，不宜直接用于商业研发",
+      "url": "https://www.cs.binghamton.edu/~lijun/Research/3DFE/3DFE_Analysis.html",
+      "source": "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhang_Multimodal_Spontaneous_Emotion_CVPR_2016_paper.pdf",
+      "added": "2026-12-24"
     }
   ],
   "checks": [
@@ -381,6 +413,19 @@
       "updated": [],
       "sources": "作者论文及 Hugging Face 文件目录/下载端点、PhysioNet、PubMed、Crossref、DataCite、Figshare、Zenodo",
       "note": "补收录 MCD-rPPG（ACM MM 2025，2026 年作者仓库公开版）：原始 PPG 与 ECG 的下载端点返回 200，db.csv 小范围请求 206，表头含 upper_ap、lower_ap；未读取个人记录。Figshare 新条目是接触压力综述 PDF、并非原始数据。Finger-PIP 仅有脉搏替代波形及特征点，无独立参考血压。Crossref 新双高度 PPG 论文录用稿未确认数据发布；PubMed/DataCite 日期检索无命中。Zenodo 接口返回 400/403，广域检索不完整。"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "partial",
+      "added": [
+        "crhe-long-term",
+        "bp4d-plus"
+      ],
+      "updated": [
+        "mission1bp-gmu-kime"
+      ],
+      "sources": "作者 GitHub/论文、IEEE DataPort DOI、Binghamton 官方申请说明/CVPR 2016、PhysioNet、PubMed/Crossref、DataCite、Figshare、Zenodo",
+      "note": "补收录两套既有可取数据：CRHE 作者 GitHub 当前数据29人/261 CSV，CSV范围请求206、核对SBP/DBP/时间及320信号字段表头；BP4D+ 140人，原文确认连续指套无创血压，官方机构签署协议后寄硬盘。MISSION1BP v2论文招募规模扩大但 Zenodo 仍明列1000人，保留存档协议和协议限制。DataCite日期检索2条为同一CSEM六周研究补充材料33973192/v2，无法核实原始波形；Hb-PPG v6 论文与数据DOI明确252人/PPG+袖带，但Figshare下载访问未核实，待确认再收录。麻醉诱导数据库为有创参考，排除；PhysioNet当前最新目录未发现新相关数据。Figshare/Zenodo日期接口403，覆盖不完整。"
     }
   ]
 }
