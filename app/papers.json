@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T00:00:00Z",
-  "record_count": 138,
-  "reviewed_count": 138,
+  "generated_at": "2026-12-24",
+  "record_count": 154,
+  "reviewed_count": 154,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -12786,6 +12786,1447 @@
         "checked_on": "2026-12-19",
         "basis": "medRxiv v1 发布日期",
         "note": "medRxiv v1 于 2026-12-16 发布，未同行评审；核验方法和结果。"
+      }
+    },
+    {
+      "id": "ppgbp-139-two-finger-heights",
+      "title": "Cuffless blood pressure estimation using PPG signals recorded at two finger heights",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-23",
+      "record_type": "paper",
+      "source": {
+        "venue": "Physiological Measurement",
+        "doi": "10.1088/1361-6579/aed286",
+        "url": "https://doi.org/10.1088/1361-6579/aed286",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "finger position",
+        "posture"
+      ],
+      "datasets": [
+        "作者自采 245 名参与者；参考血压设备、采集时序及独立公开数据情况未在摘要披露。"
+      ],
+      "input_signals": [
+        "平放位置手指 PPG",
+        "悬空位置手指 PPG",
+        "个人特征参数（摘要未列具体字段）"
+      ],
+      "model_method": "对平放及悬空两种手指位置的 PPG 进行过采样及动态谱标准化，提取特征，联合个人特征参数输入两层前馈神经网络；对照仅用平放 PPG 与个人特征，实验组增加悬空 PPG。",
+      "main_results": "245 人、随机五折交叉验证；增加悬空 PPG 后 SBP RMSE 6.19→4.90 mmHg、DBP 4.86→3.80 mmHg；r 分别为 0.96→0.97、0.92→0.95。",
+      "calibration": {
+        "type": "not reported in abstract",
+        "points": null,
+        "timing": "未报告",
+        "notes": "个人特征参数存在，但是否用个体参考 BP 校准未核实。"
+      },
+      "subject_split": {
+        "status": "five-fold; grouping unclear for BP",
+        "notes": "随机五折；预处理和模型拟合在训练折内。人员分组与记录数量未披露。"
+      },
+      "external_validation": {
+        "status": "not reported",
+        "dataset_or_cohort": "未报告",
+        "notes": "仅见本队列随机五折对比，外部验证未确认。"
+      },
+      "deployment": {
+        "level": "abstract-level evidence",
+        "judgment": "受控双位置 PPG 研究",
+        "inference_inputs": [
+          "平放位置手指 PPG",
+          "悬空位置手指 PPG",
+          "个人特征参数（摘要未列具体字段）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "需要两种手指位置的采集及个人特征；尚未核实具体高度、采集时间、末端部署或单位置测量性能。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未报告",
+        "abp_bp_alignment": "参考设备和配对方式未报告",
+        "abp_bp_windowing": "未报告",
+        "abp_bp_quality_filtering": "摘要提到过采样及动态谱标准化；是否使用参考 BP 筛选未知",
+        "target_dependent_calibration": "个人特征具体内容及是否含参考 BP 未报告",
+        "window_leakage": "随机五折单位未知",
+        "subject_leakage": "同一人员是否跨折未知",
+        "notes": "作者称预处理和拟合限于训练折，且两模型折分一致；摘要未说明按人员还是记录随机划分、当次参考 BP 是否参与特征标准化、校准及筛选，不排除泄露。"
+      },
+      "notes": "Physiological Measurement 于 2026-12-22 发布录用稿（非最终排版版）；核对出版社摘要与 Crossref，订阅全文未取得，不能确认独立受试者验证或袖带校准条件。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-23",
+      "dataset": [
+        "作者自采 245 名参与者；参考血压设备、采集时序及独立公开数据情况未在摘要披露。"
+      ],
+      "inference_inputs": [
+        "平放位置手指 PPG",
+        "悬空位置手指 PPG",
+        "个人特征参数（摘要未列具体字段）"
+      ],
+      "study_summary": {
+        "goal": "检验加入悬空位置手指 PPG 是否改善数值血压估计。",
+        "method": "对平放及悬空两种手指位置的 PPG 进行过采样及动态谱标准化，提取特征，联合个人特征参数输入两层前馈神经网络；对照仅用平放 PPG 与个人特征，实验组增加悬空 PPG。",
+        "results": "245 人、随机五折交叉验证；增加悬空 PPG 后 SBP RMSE 6.19→4.90 mmHg、DBP 4.86→3.80 mmHg；r 分别为 0.96→0.97、0.92→0.95。",
+        "conclusion": "受控采集的双位置特征较单位置对照降低 RMSE；尚非独立临床验证。",
+        "takeaway": "适合参考姿势设计及对照实验；区分双位置采集提升与无校准跨人泛化。",
+        "deployment": "需要两种手指位置的采集及个人特征；尚未核实具体高度、采集时间、末端部署或单位置测量性能。",
+        "leakage": "作者称预处理和拟合限于训练折，且两模型折分一致；摘要未说明按人员还是记录随机划分、当次参考 BP 是否参与特征标准化、校准及筛选，不排除泄露。",
+        "evidence_status": "Physiological Measurement 于 2026-12-22 发布录用稿（非最终排版版）；核对出版社摘要与 Crossref，订阅全文未取得，不能确认独立受试者验证或袖带校准条件。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-23",
+        "basis": "出版社录用稿在线日期 2026-12-22；Crossref",
+        "note": "Physiological Measurement 于 2026-12-22 发布录用稿（非最终排版版）；核对出版社摘要与 Crossref，订阅全文未取得，不能确认独立受试者验证或袖带校准条件。"
+      }
+    },
+    {
+      "id": "ppgbp-140-from-elastic-to-viscoelastic-an-eemd-enhanced-pulse-transit-time-model-f",
+      "title": "From Elastic to Viscoelastic: An EEMD-Enhanced Pulse Transit Time Model for Robust Blood Pressure Estimation",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837868",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43233222/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "MIMIC-II 364 人、28,525 心动周期；高血压占23.4%"
+      ],
+      "input_signals": [
+        "PPG",
+        "PTT（另一时序通道未明确）"
+      ],
+      "model_method": "Makima 插值、切线法定位脉搏足点、EEMD 提取高频分量并将血管黏弹性补偿纳入 PTT 估压。",
+      "main_results": "SBP/DBP RMSE 5.22/3.65 mmHg，r>0.97。",
+      "calibration": {
+        "type": "未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "PPG",
+          "PTT（另一时序通道未明确）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "MIMIC-II 364 人、28,525 心动周期；高血压占23.4%"
+      ],
+      "inference_inputs": [
+        "PPG",
+        "PTT（另一时序通道未明确）"
+      ],
+      "study_summary": {
+        "goal": "From Elastic to Viscoelastic: An EEMD-Enhanced Pulse Transit Time Model for Robust Blood Pressure Estimation",
+        "method": "Makima 插值、切线法定位脉搏足点、EEMD 提取高频分量并将血管黏弹性补偿纳入 PTT 估压。",
+        "results": "SBP/DBP RMSE 5.22/3.65 mmHg，r>0.97。",
+        "conclusion": "动态变化下的黏弹性补偿值得参考；需核对 PTT 时间基准及受试者隔离。",
+        "takeaway": "动态变化下的黏弹性补偿值得参考；需核对 PTT 时间基准及受试者隔离。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-141-cuffless-blood-pressure-estimation-from-fingertip-ppg-with-general-to-pe",
+      "title": "Cuffless Blood Pressure Estimation from Fingertip PPG with General-to-Personalized Transfer Learning",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837881",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43233209/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "MIMIC-BP 1,524 人；自采100 人、14天、每天3次"
+      ],
+      "input_signals": [
+        "指尖 PPG"
+      ],
+      "model_method": "时域形态与小波时频双分支门控融合；总体预训练后以个人历史会话微调。",
+      "main_results": "总体模型 MAE 11.05/6.94，误差 SD 14.27/9.13 mmHg。以5天15次历史会话个性化，受试者平均会话级 MAE 4.85±1.55/3.30±1.10 mmHg，误差 SD 6.10±2.05/4.20±1.45 mmHg。",
+      "calibration": {
+        "type": "个性化微调；5天15次历史会话为实用点，非最少要求",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "个性化微调；5天15次历史会话为实用点，非最少要求"
+      },
+      "subject_split": {
+        "status": "reported subject-wise",
+        "notes": "总体 subject-wise；自采队列末3天9次会话独立测试，作者称训练操作限于训练集"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "指尖 PPG"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "个性化微调；5天15次历史会话为实用点，非最少要求",
+        "window_leakage": "总体 subject-wise；自采队列末3天9次会话独立测试，作者称训练操作限于训练集",
+        "subject_leakage": "总体 subject-wise；自采队列末3天9次会话独立测试，作者称训练操作限于训练集",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "MIMIC-BP 1,524 人；自采100 人、14天、每天3次"
+      ],
+      "inference_inputs": [
+        "指尖 PPG"
+      ],
+      "study_summary": {
+        "goal": "Cuffless Blood Pressure Estimation from Fingertip PPG with General-to-Personalized Transfer Learning",
+        "method": "时域形态与小波时频双分支门控融合；总体预训练后以个人历史会话微调。",
+        "results": "总体模型 MAE 11.05/6.94，误差 SD 14.27/9.13 mmHg。以5天15次历史会话个性化，受试者平均会话级 MAE 4.85±1.55/3.30±1.10 mmHg，误差 SD 6.10±2.05/4.20±1.45 mmHg。",
+        "conclusion": "应与固定历史血压均值比较；不能将5天历史会话等同两点袖带校准。",
+        "takeaway": "应与固定历史血压均值比较；不能将5天历史会话等同两点袖带校准。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-142-improving-cuffless-and-calibration-free-blood-pressure-estimation-via-pr",
+      "title": "Improving Cuffless and Calibration-Free Blood Pressure Estimation via Prototype-Based Metric Learning from ECG and PPG Signals",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837845",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43233108/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "PulseDB"
+      ],
+      "input_signals": [
+        "ECG",
+        "PPG"
+      ],
+      "model_method": "多尺度特征编码，原型度量学习与相似度加权回归联合估计 SBP/DBP。",
+      "main_results": "无个体校准 SBP/DBP MAE 10.06/6.98 mmHg。",
+      "calibration": {
+        "type": "作者称无个体校准",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "作者称无个体校准"
+      },
+      "subject_split": {
+        "status": "reported subject-wise",
+        "notes": "作者声明严格按受试者划分；具体划分及原型构造待全文核查"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "ECG",
+          "PPG"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "作者称无个体校准",
+        "window_leakage": "作者声明严格按受试者划分；具体划分及原型构造待全文核查",
+        "subject_leakage": "作者声明严格按受试者划分；具体划分及原型构造待全文核查",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "PulseDB"
+      ],
+      "inference_inputs": [
+        "ECG",
+        "PPG"
+      ],
+      "study_summary": {
+        "goal": "Improving Cuffless and Calibration-Free Blood Pressure Estimation via Prototype-Based Metric Learning from ECG and PPG Signals",
+        "method": "多尺度特征编码，原型度量学习与相似度加权回归联合估计 SBP/DBP。",
+        "results": "无个体校准 SBP/DBP MAE 10.06/6.98 mmHg。",
+        "conclusion": "适合与无校准 PulseDB 基线比较，不是 PPG-only。",
+        "takeaway": "适合与无校准 PulseDB 基线比较，不是 PPG-only。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-143-a-physiology-guided-residual-constraint-for-improving-dynamic-blood-pres",
+      "title": "A Physiology-Guided Residual Constraint for Improving Dynamic Blood Pressure Estimation Using Multimodal Signals",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837848",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43233086/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "自采冷加压实验23人"
+      ],
+      "input_signals": [
+        "多模态生理信号（摘要未列具体通道）"
+      ],
+      "model_method": "Taylor 近似残差约束神经网络，稀疏标签个性化校准。",
+      "main_results": "SBP/DBP MAD 4.97/4.06 mmHg；198.23K 参数，作者报告平均0.37 ms/beat（硬件未报告）。",
+      "calibration": {
+        "type": "稀疏标签个性化校准；点数和时序未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "稀疏标签个性化校准；点数和时序未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "多模态生理信号（摘要未列具体通道）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "稀疏标签个性化校准；点数和时序未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "自采冷加压实验23人"
+      ],
+      "inference_inputs": [
+        "多模态生理信号（摘要未列具体通道）"
+      ],
+      "study_summary": {
+        "goal": "A Physiology-Guided Residual Constraint for Improving Dynamic Blood Pressure Estimation Using Multimodal Signals",
+        "method": "Taylor 近似残差约束神经网络，稀疏标签个性化校准。",
+        "results": "SBP/DBP MAD 4.97/4.06 mmHg；198.23K 参数，作者报告平均0.37 ms/beat（硬件未报告）。",
+        "conclusion": "关注动态变化和个体校准的独立性，受控冷加压结果不代表自由活动。",
+        "takeaway": "关注动态变化和个体校准的独立性，受控冷加压结果不代表自由活动。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-144-a-wearable-multi-modal-sensor-array-for-continuous-cuffless-blood-pressu",
+      "title": "A Wearable Multi-Modal Sensor Array for Continuous Cuffless Blood Pressure Estimation",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837627",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232779/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "自采16名健康受试者；标准袖带对照"
+      ],
+      "input_signals": [
+        "MOSAIC 多模态多节点传感阵列",
+        "PAT 等时序特征（通道细节未报告）"
+      ],
+      "model_method": "提取多节点心血管时序间隔后回归血压。",
+      "main_results": "作者摘要报告 SBP/DBP MAE 5.31±7.32/4.27±2.35 mmHg；±的统计口径未明确。",
+      "calibration": {
+        "type": "未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "MOSAIC 多模态多节点传感阵列",
+          "PAT 等时序特征（通道细节未报告）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "自采16名健康受试者；标准袖带对照"
+      ],
+      "inference_inputs": [
+        "MOSAIC 多模态多节点传感阵列",
+        "PAT 等时序特征（通道细节未报告）"
+      ],
+      "study_summary": {
+        "goal": "A Wearable Multi-Modal Sensor Array for Continuous Cuffless Blood Pressure Estimation",
+        "method": "提取多节点心血管时序间隔后回归血压。",
+        "results": "作者摘要报告 SBP/DBP MAE 5.31±7.32/4.27±2.35 mmHg；±的统计口径未明确。",
+        "conclusion": "袖带配对研究不能据此确认连续波形精度。",
+        "takeaway": "袖带配对研究不能据此确认连续波形精度。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-145-contactless-screening-of-exercise-induced-blood-pressure-changes-based-o",
+      "title": "Contactless Screening of Exercise-Induced Blood Pressure Changes Based on Face-Palm Pulse Transit Time",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837435",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232562/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "28人跑步前后静止采集"
+      ],
+      "input_signals": [
+        "RGB 面部及手掌视频（rPPG）"
+      ],
+      "model_method": "测量跨部位 PTT 变化，最小二乘拟合跨人 ΔPTT→ΔBP。",
+      "main_results": "运动诱导的 SBP/DBP 变化 MAE 7.65±5.98/5.22±3.40 mmHg。",
+      "calibration": {
+        "type": "跨人变化回归；个体校准未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "跨人变化回归；个体校准未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告独立参与者划分"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "RGB 面部及手掌视频（rPPG）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "跨人变化回归；个体校准未报告",
+        "window_leakage": "未报告独立参与者划分",
+        "subject_leakage": "未报告独立参与者划分",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "28人跑步前后静止采集"
+      ],
+      "inference_inputs": [
+        "RGB 面部及手掌视频（rPPG）"
+      ],
+      "study_summary": {
+        "goal": "Contactless Screening of Exercise-Induced Blood Pressure Changes Based on Face-Palm Pulse Transit Time",
+        "method": "测量跨部位 PTT 变化，最小二乘拟合跨人 ΔPTT→ΔBP。",
+        "results": "运动诱导的 SBP/DBP 变化 MAE 7.65±5.98/5.22±3.40 mmHg。",
+        "conclusion": "变化值误差不是绝对血压 MAE；需检验跨人验证和配对参考。",
+        "takeaway": "变化值误差不是绝对血压 MAE；需检验跨人验证和配对参考。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-146-graphene-auricular-bioimpedance-toward-continuous-blood-pressure-monitor",
+      "title": "Graphene Auricular Bioimpedance: Toward Continuous Blood Pressure Monitoring from Temporal Artery",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837455",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232522/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "5人、40余次30–60分钟记录；同步 CNAP 指套连续参考"
+      ],
+      "input_signals": [
+        "颞动脉区域石墨烯电子纹身 BioZ",
+        "只使用过去的时序上下文（部分实验）"
+      ],
+      "model_method": "在受控副交感刺激场景分析会话内 BioZ 估压与过去时序上下文。",
+      "main_results": "会话特异性评估平均 SBP/DBP MAE 4.03±1.15/3.99±1.07 mmHg，R² 0.60±0.19/0.64±0.17。",
+      "calibration": {
+        "type": "会话特异性评价；历史校准细节未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "会话特异性评价；历史校准细节未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "同会话表现为主；跨人独立验证未确认"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "颞动脉区域石墨烯电子纹身 BioZ",
+          "只使用过去的时序上下文（部分实验）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "会话特异性评价；历史校准细节未报告",
+        "window_leakage": "同会话表现为主；跨人独立验证未确认",
+        "subject_leakage": "同会话表现为主；跨人独立验证未确认",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "5人、40余次30–60分钟记录；同步 CNAP 指套连续参考"
+      ],
+      "inference_inputs": [
+        "颞动脉区域石墨烯电子纹身 BioZ",
+        "只使用过去的时序上下文（部分实验）"
+      ],
+      "study_summary": {
+        "goal": "Graphene Auricular Bioimpedance: Toward Continuous Blood Pressure Monitoring from Temporal Artery",
+        "method": "在受控副交感刺激场景分析会话内 BioZ 估压与过去时序上下文。",
+        "results": "会话特异性评估平均 SBP/DBP MAE 4.03±1.15/3.99±1.07 mmHg，R² 0.60±0.19/0.64±0.17。",
+        "conclusion": "仅5人且为 BioZ 不是 PPG，不能将会话内结果外推到无校准跨人。",
+        "takeaway": "仅5人且为 BioZ 不是 PPG，不能将会话内结果外推到无校准跨人。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-147-fingerbp-pressure-modulated-finger-ppg-sensing-for-cuffless-blood-pressu",
+      "title": "FingerBP: Pressure-Modulated Finger PPG Sensing for Cuffless Blood Pressure Screening",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11836888",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232352/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "自采32人"
+      ],
+      "input_signals": [
+        "指尖 PPG",
+        "指尖外部压力传感器"
+      ],
+      "model_method": "在五个按压力等级（20/50/100/150/200 g）提取形态特征并拟合高斯/二次曲线。",
+      "main_results": "高斯半峰全宽特征 MAP MAE 6.18 mmHg，相对普通 PPG 减少1.34 mmHg；误差 SD 减少1.76 mmHg。",
+      "calibration": {
+        "type": "未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "指尖 PPG",
+          "指尖外部压力传感器"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "自采32人"
+      ],
+      "inference_inputs": [
+        "指尖 PPG",
+        "指尖外部压力传感器"
+      ],
+      "study_summary": {
+        "goal": "FingerBP: Pressure-Modulated Finger PPG Sensing for Cuffless Blood Pressure Screening",
+        "method": "在五个按压力等级（20/50/100/150/200 g）提取形态特征并拟合高斯/二次曲线。",
+        "results": "高斯半峰全宽特征 MAP MAE 6.18 mmHg，相对普通 PPG 减少1.34 mmHg；误差 SD 减少1.76 mmHg。",
+        "conclusion": "接触压力提供附加信息；MAP 结果不等于 SBP/DBP 且需主动压力操作。",
+        "takeaway": "接触压力提供附加信息；MAP 结果不等于 SBP/DBP 且需主动压力操作。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-148-sifpbpnet-a-dual-path-network-for-wearable-and-cuffless-blood-pressure-e",
+      "title": "SIFPBPNet: A Dual-Path Network for Wearable and Cuffless Blood Pressure Estimation via Individualized Steady-State Representation",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11836856",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232329/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "作者称大型可穿戴数据集；名称及人数未在摘要披露"
+      ],
+      "input_signals": [
+        "当前 PPG",
+        "多日历史 PPG"
+      ],
+      "model_method": "GAT 提取个人多日稳态特征，短时瞬态路径经 cross-attention 融合。",
+      "main_results": "SBP/DBP MAE 8.57/5.97 mmHg；稳态路径嵌入不同主干后 SBP MAE 相对减少2.8–13.1%。",
+      "calibration": {
+        "type": "需多日历史 PPG；是否含参考 BP 未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "需多日历史 PPG；是否含参考 BP 未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "当前 PPG",
+          "多日历史 PPG"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "需多日历史 PPG；是否含参考 BP 未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "作者称大型可穿戴数据集；名称及人数未在摘要披露"
+      ],
+      "inference_inputs": [
+        "当前 PPG",
+        "多日历史 PPG"
+      ],
+      "study_summary": {
+        "goal": "SIFPBPNet: A Dual-Path Network for Wearable and Cuffless Blood Pressure Estimation via Individualized Steady-State Representation",
+        "method": "GAT 提取个人多日稳态特征，短时瞬态路径经 cross-attention 融合。",
+        "results": "SBP/DBP MAE 8.57/5.97 mmHg；稳态路径嵌入不同主干后 SBP MAE 相对减少2.8–13.1%。",
+        "conclusion": "需核对历史是否严格先于测试、是否参考目标和受试者隔离。",
+        "takeaway": "需核对历史是否严格先于测试、是否参考目标和受试者隔离。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-149-personalized-blood-pressure-estimation-via-smartphone-based-remote-photo",
+      "title": "Personalized Blood Pressure Estimation via Smartphone-based Remote Photoplethysmography Using Transfer Learning and Linear Calibration",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11836645",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232285/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "MIMIC-III 预训练；90人临床面部视频迁移"
+      ],
+      "input_signals": [
+        "智能手机面部 rPPG",
+        "初次两点参考 BP"
+      ],
+      "model_method": "EfficientNet V1 由接触式 PPG 迁移至 rPPG，个人两点线性校准。",
+      "main_results": "7秒输入时 SBP/DBP 误差 SD 7.28/5.91 mmHg；摘要未给 MAE 或 ME。",
+      "calibration": {
+        "type": "两点个体线性校准",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "两点个体线性校准"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告受试者与校准/测试隔离"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "智能手机面部 rPPG",
+          "初次两点参考 BP"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "两点个体线性校准",
+        "window_leakage": "未报告受试者与校准/测试隔离",
+        "subject_leakage": "未报告受试者与校准/测试隔离",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "MIMIC-III 预训练；90人临床面部视频迁移"
+      ],
+      "inference_inputs": [
+        "智能手机面部 rPPG",
+        "初次两点参考 BP"
+      ],
+      "study_summary": {
+        "goal": "Personalized Blood Pressure Estimation via Smartphone-based Remote Photoplethysmography Using Transfer Learning and Linear Calibration",
+        "method": "EfficientNet V1 由接触式 PPG 迁移至 rPPG，个人两点线性校准。",
+        "results": "7秒输入时 SBP/DBP 误差 SD 7.28/5.91 mmHg；摘要未给 MAE 或 ME。",
+        "conclusion": "仅 SD 不足以论证 AAMI 合规；需检查两点与测试独立。",
+        "takeaway": "仅 SD 不足以论证 AAMI 合规；需检查两点与测试独立。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-150-dmt-demographic-conditioning-morphology-enhanced-transformer-for-cuffles",
+      "title": "DMT: Demographic Conditioning, Morphology-Enhanced Transformer for Cuffless Blood Pressure Estimation from PPG Signals",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837599",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232180/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "PulseDB"
+      ],
+      "input_signals": [
+        "PPG",
+        "人口统计协变量"
+      ],
+      "model_method": "Transformer 通过 FiLM 在注意力和前馈层调制人口统计特征，并用辅助形态头约束。",
+      "main_results": "校准条件下 SBP/DBP MAE 4.56/2.62 mmHg；作者报告较既有基线减少47%/50%。",
+      "calibration": {
+        "type": "calibration-based；具体点数和时序未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "calibration-based；具体点数和时序未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "PPG",
+          "人口统计协变量"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "calibration-based；具体点数和时序未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "PulseDB"
+      ],
+      "inference_inputs": [
+        "PPG",
+        "人口统计协变量"
+      ],
+      "study_summary": {
+        "goal": "DMT: Demographic Conditioning, Morphology-Enhanced Transformer for Cuffless Blood Pressure Estimation from PPG Signals",
+        "method": "Transformer 通过 FiLM 在注意力和前馈层调制人口统计特征，并用辅助形态头约束。",
+        "results": "校准条件下 SBP/DBP MAE 4.56/2.62 mmHg；作者报告较既有基线减少47%/50%。",
+        "conclusion": "形态辅助损失值得对照，不能作为无校准性能。",
+        "takeaway": "形态辅助损失值得对照，不能作为无校准性能。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-151-comparative-analysis-of-ppg-based-blood-pressure-estimation-using-lean-m",
+      "title": "Comparative Analysis of PPG-Based Blood Pressure Estimation Using Lean Machine Learning on Beat-Level and Segment-Average Targets",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837131",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43232097/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "摘要未报告数据集名称/人数"
+      ],
+      "input_signals": [
+        "PPG",
+        "VPG/APG 能量比等手工特征"
+      ],
+      "model_method": "同回归器分别训练逐搏标签和时间段平均标签，按人独立验证。",
+      "main_results": "平均标签 SBP/DBP MAE 9.87/6.08，逐搏9.87/7.35 mmHg；r 0.4675/0.5017 vs 0.4504/0.4227。",
+      "calibration": {
+        "type": "未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "未报告"
+      },
+      "subject_split": {
+        "status": "reported subject-wise",
+        "notes": "作者声称 subject-independent"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "PPG",
+          "VPG/APG 能量比等手工特征"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "未报告",
+        "window_leakage": "作者声称 subject-independent",
+        "subject_leakage": "作者声称 subject-independent",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "摘要未报告数据集名称/人数"
+      ],
+      "inference_inputs": [
+        "PPG",
+        "VPG/APG 能量比等手工特征"
+      ],
+      "study_summary": {
+        "goal": "Comparative Analysis of PPG-Based Blood Pressure Estimation Using Lean Machine Learning on Beat-Level and Segment-Average Targets",
+        "method": "同回归器分别训练逐搏标签和时间段平均标签，按人独立验证。",
+        "results": "平均标签 SBP/DBP MAE 9.87/6.08，逐搏9.87/7.35 mmHg；r 0.4675/0.5017 vs 0.4504/0.4227。",
+        "conclusion": "平均标签可降低波动误差，也可能削弱变化追踪；同一目标和配对条件下对照。",
+        "takeaway": "平均标签可降低波动误差，也可能削弱变化追踪；同一目标和配对条件下对照。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-152-a-patient-specific-approach-to-improving-cuffless-systolic-and-mean-arte",
+      "title": "A Patient-Specific Approach to Improving Cuffless Systolic and Mean Arterial Blood Pressure Estimation with Deep Learning",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11837004",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43231827/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "MIMIC-BP"
+      ],
+      "input_signals": [
+        "ECG",
+        "PPG"
+      ],
+      "model_method": "双头 CNN；个体后处理采用中位偏差校正及 Huber 回归。",
+      "main_results": "总体 SBP/MAP MAE 约17.0/12.5 mmHg，个体校准后9.7/6.4 mmHg；DBP未报告。",
+      "calibration": {
+        "type": "个体校准隔离校准和评估片段；覆盖生理血压范围影响效果",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "个体校准隔离校准和评估片段；覆盖生理血压范围影响效果"
+      },
+      "subject_split": {
+        "status": "reported subject-wise",
+        "notes": "作者声明严格按受试者隔离训练与测试"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "ECG",
+          "PPG"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "个体校准隔离校准和评估片段；覆盖生理血压范围影响效果",
+        "window_leakage": "作者声明严格按受试者隔离训练与测试",
+        "subject_leakage": "作者声明严格按受试者隔离训练与测试",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "MIMIC-BP"
+      ],
+      "inference_inputs": [
+        "ECG",
+        "PPG"
+      ],
+      "study_summary": {
+        "goal": "A Patient-Specific Approach to Improving Cuffless Systolic and Mean Arterial Blood Pressure Estimation with Deep Learning",
+        "method": "双头 CNN；个体后处理采用中位偏差校正及 Huber 回归。",
+        "results": "总体 SBP/MAP MAE 约17.0/12.5 mmHg，个体校准后9.7/6.4 mmHg；DBP未报告。",
+        "conclusion": "校准点血压覆盖范围与测试独立性是关键；MAP 不等于 DBP。",
+        "takeaway": "校准点血压覆盖范围与测试独立性是关键；MAP 不等于 DBP。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-153-concurrent-on-device-learning-and-inference-under-hardware-constraints-f",
+      "title": "Concurrent On-Device Learning and Inference Under Hardware Constraints for Continuous Cuffless Blood Pressure Monitoring",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "paper",
+      "source": {
+        "venue": "IEEE EMBC 2026",
+        "doi": "10.1109/EMBC60369.2026.11836694",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43231749/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "EMBC"
+      ],
+      "datasets": [
+        "摘要未报告规模及参考 BP 设备"
+      ],
+      "input_signals": [
+        "成对多模态心血管传感（具体通道未披露）"
+      ],
+      "model_method": "轻量模型端侧并发推理和更新，处理姿态/行为干扰时持续输出。",
+      "main_results": "摘要报告受控系统运行演示，未给可核实的数值血压误差或硬件延时。",
+      "calibration": {
+        "type": "受试者特异性在线适配；更新标签来源未报告",
+        "points": null,
+        "timing": "见说明；未披露细节不推断",
+        "notes": "受试者特异性在线适配；更新标签来源未报告"
+      },
+      "subject_split": {
+        "status": "not reported / unclear",
+        "notes": "未报告"
+      },
+      "external_validation": {
+        "status": "not confirmed",
+        "dataset_or_cohort": null,
+        "notes": "未确认独立外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "成对多模态心血管传感（具体通道未披露）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未核实",
+        "abp_bp_alignment": "未核实",
+        "abp_bp_windowing": "未核实",
+        "abp_bp_quality_filtering": "未核实",
+        "target_dependent_calibration": "受试者特异性在线适配；更新标签来源未报告",
+        "window_leakage": "未报告",
+        "subject_leakage": "未报告",
+        "notes": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。"
+      },
+      "notes": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "摘要未报告规模及参考 BP 设备"
+      ],
+      "inference_inputs": [
+        "成对多模态心血管传感（具体通道未披露）"
+      ],
+      "study_summary": {
+        "goal": "Concurrent On-Device Learning and Inference Under Hardware Constraints for Continuous Cuffless Blood Pressure Monitoring",
+        "method": "轻量模型端侧并发推理和更新，处理姿态/行为干扰时持续输出。",
+        "results": "摘要报告受控系统运行演示，未给可核实的数值血压误差或硬件延时。",
+        "conclusion": "持续输出不等于准确；审查端侧更新是否需要当前参考 BP。",
+        "takeaway": "持续输出不等于准确；审查端侧更新是否需要当前参考 BP。",
+        "deployment": "所需输入见信号字段；当前参考 BP 依赖、部署与配对条件尚待全文核实。",
+        "leakage": "摘要未完整报告当前目标 BP/ABP 反归一化、切窗、配对、质控及校准流程；受试者/会话划分按已披露字段，不将未知当作排除泄露。",
+        "evidence_status": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "PubMed 作者摘要与 DOI；2026年7月会议论文，12月23日新入库/DOI登记",
+        "note": "作者摘要级核查；正式论文会议日期为2026年7月，本期为新增索引发现，不称12月新会议。"
+      }
+    },
+    {
+      "id": "ppgbp-154-multispectral-and-multidirectional-optical-sensing-on-the-wrist-for-cuff",
+      "title": "Multispectral and Multidirectional Optical Sensing on the Wrist for Cuffless Blood Pressure: A Large-Scale Longitudinal Evaluation",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-24",
+      "record_type": "preprint",
+      "source": {
+        "venue": "Research Square v2",
+        "doi": "10.21203/rs.3.rs-9176759/v2",
+        "url": "https://www.researchsquare.com/article/rs-9176759/v2",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "longitudinal",
+        "calibration"
+      ],
+      "datasets": [
+        "MISSION1BP–GMU-KIME：5,190招募；5,140有效；横断2,733；六周随访350入组、177完成。Omron 7132 左上臂间歇袖带。"
+      ],
+      "input_signals": [
+        "16通道多波长多方向腕部 PPG",
+        "ECG",
+        "人口统计及测量时间",
+        "校准版：初始袖带 BP"
+      ],
+      "model_method": "层次特征选择与 AdaBoost 等统一基准；对照总体均值、人口统计+时间、传感特征与 BP0-only；测试初始校准影响。",
+      "main_results": "未校准 MAE 9.59/6.89 vs 人口统计+时间10.80/7.67；校准后6.02/4.54 vs BP0-only 6.63/4.71 mmHg。单点校准随访 SBP/DBP MAE 第1天5.06/3.25→第6周6.20/4.10。",
+      "calibration": {
+        "type": "横断初始校准细节见未取得补充材料；纵向每人第1天第1轮袖带+配对信号校准，此后固定模型。",
+        "points": 1,
+        "timing": "纵向：首日首轮，随后6周不重校准；横断细节见补充材料",
+        "notes": "横断初始校准细节见未取得补充材料；纵向每人第1天第1轮袖带+配对信号校准，此后固定模型。"
+      },
+      "subject_split": {
+        "status": "reported subject-wise",
+        "notes": "正文报告横断2,733按受试者80:20分层；纵向177独立保留、不参与训练或参数选择。"
+      },
+      "external_validation": {
+        "status": "author-reported separate longitudinal cohort",
+        "dataset_or_cohort": null,
+        "notes": "作者报告同一地区独立保留纵向队列；不等于跨地区、跨设备外部验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "研究验证阶段",
+        "inference_inputs": [
+          "16通道多波长多方向腕部 PPG",
+          "ECG",
+          "人口统计及测量时间",
+          "校准版：初始袖带 BP"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "腕部多通道 PPG+ECG（右手触电极）、个人特征和时间信息；校准版另需初始袖带 BP。绝对误差并非动态跟踪的充分证据。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "正文未见逐窗当前BP反归一化；补充材料未核实",
+        "abp_bp_alignment": "同侧袖带采集后立即测量，非连续同刻 ABP",
+        "abp_bp_windowing": "正文按信号切分；未报告用 BP 决定具体窗口",
+        "abp_bp_quality_filtering": "正文按信号完整性、周期数、自相关筛选，未见当次BP质控",
+        "target_dependent_calibration": "横断初始校准细节见未取得补充材料；纵向每人第1天第1轮袖带+配对信号校准，此后固定模型。",
+        "window_leakage": "正文报告横断2,733按受试者80:20分层；纵向177独立保留、不参与训练或参数选择。",
+        "subject_leakage": "正文报告横断2,733按受试者80:20分层；纵向177独立保留、不参与训练或参数选择。",
+        "notes": "正文说明同步ECG/PPG 500Hz，按信号完整性、周期数和自相关筛选；同侧袖带在采集后配对。未见逐窗目标反归一化；层次特征选择使用目标 BP，是否所有步骤在训练折内未充分报告；横断校准实施见未取得补充材料。纵向初始点有明确时序，但需核实首点是否计入第1天误差。"
+      },
+      "notes": "2026-12-23 Research Square v2 预印本；核对正文，补充材料尚未核实。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-24",
+      "dataset": [
+        "MISSION1BP–GMU-KIME：5,190招募；5,140有效；横断2,733；六周随访350入组、177完成。Omron 7132 左上臂间歇袖带。"
+      ],
+      "inference_inputs": [
+        "16通道多波长多方向腕部 PPG",
+        "ECG",
+        "人口统计及测量时间",
+        "校准版：初始袖带 BP"
+      ],
+      "study_summary": {
+        "goal": "Multispectral and Multidirectional Optical Sensing on the Wrist for Cuffless Blood Pressure: A Large-Scale Longitudinal Evaluation",
+        "method": "层次特征选择与 AdaBoost 等统一基准；对照总体均值、人口统计+时间、传感特征与 BP0-only；测试初始校准影响。",
+        "results": "未校准 MAE 9.59/6.89 vs 人口统计+时间10.80/7.67；校准后6.02/4.54 vs BP0-only 6.63/4.71 mmHg。单点校准随访 SBP/DBP MAE 第1天5.06/3.25→第6周6.20/4.10。",
+        "conclusion": "校准后传感附加收益仅0.61/0.17 mmHg相对固定BP0，需用变化量与覆盖率验证动态跟踪；高变化人群不足。",
+        "takeaway": "校准后传感附加收益仅0.61/0.17 mmHg相对固定BP0，需用变化量与覆盖率验证动态跟踪；高变化人群不足。",
+        "deployment": "腕部多通道 PPG+ECG（右手触电极）、个人特征和时间信息；校准版另需初始袖带 BP。绝对误差并非动态跟踪的充分证据。",
+        "leakage": "正文说明同步ECG/PPG 500Hz，按信号完整性、周期数和自相关筛选；同侧袖带在采集后配对。未见逐窗目标反归一化；层次特征选择使用目标 BP，是否所有步骤在训练折内未充分报告；横断校准实施见未取得补充材料。纵向初始点有明确时序，但需核实首点是否计入第1天误差。",
+        "evidence_status": "2026-12-23 Research Square v2 预印本；核对正文，补充材料尚未核实。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-24",
+        "basis": "Research Square 2026-12-23 v2 正文及 Crossref，v1 2026-03-23 已有不同标题，本期仅收录 v2",
+        "note": "2026-12-23 Research Square v2 预印本；核对正文，补充材料尚未核实。"
       }
     }
   ]
