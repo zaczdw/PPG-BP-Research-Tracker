@@ -320,6 +320,38 @@
       "url": "https://www.cs.binghamton.edu/~lijun/Research/3DFE/3DFE_Analysis.html",
       "source": "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhang_Multimodal_Spontaneous_Emotion_CVPR_2016_paper.pdf",
       "added": "2026-12-24"
+    },
+    {
+      "id": "hb-ppg-four-wavelength",
+      "name": "Hb-PPG（CardioWorks 四波长）",
+      "version": "Figshare v6（2025-11-25；Scientific Data 2026）",
+      "people": "252 名成人（21–90 岁）；109 男、143 女；每人四路，不是 1,008 人次",
+      "site": "左手食指指尖｜反射式四波长",
+      "signals": "660/730/850/940 nm PPG，200 Hz，12 bit；MAT 与 CSV 四列；另有年龄、性别、身高、体重、Hb、血糖参考",
+      "reference": "Omron U724J 电子上臂袖带 SBP/DBP，在 PPG 采集后测量；每人一对血压标签；非连续压力波形",
+      "type": "intermittent",
+      "protocol": "安静条件下每人名义采集 60 秒，按实际保留时长（部分较短），作者排除低质量或任一波长不足 30 秒的记录；无纵向配对",
+      "access": "公开下载｜CC BY 4.0；Figshare ZIP 46.8 MB（文件 59822060），2026-12-25 实际完整下载 HTTP 200、MD5 匹配；目录含 252 MAT、252 CSV、subject information.xlsx；未读取个人记录",
+      "use": "适合不同波长的静态估压、血红蛋白/血糖相关性研究；同一受试者四路应同组划分，不能当独立样本。与同团队 180 人四波长 BP 库是否有人群重叠尚未知",
+      "url": "https://doi.org/10.6084/m9.figshare.22256143.v6",
+      "source": "https://doi.org/10.1038/s41597-026-06945-6",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "cardioworks-four-wavelength-bp",
+      "name": "Four-wavelength PPG-BP（CardioWorks）",
+      "version": "Figshare v1（2023-09-14）",
+      "people": "180 名受试者；180 个 MAT 波形文件",
+      "site": "食指｜反射式四波长 PPG",
+      "signals": "660/730/850/940 nm PPG，200 Hz，每人 60 秒；作者自研传感器",
+      "reference": "OMRON HEM-7201 上臂袖带 SBP/DBP，先测血压、随即采集 PPG；间歇单点参考",
+      "type": "intermittent",
+      "protocol": "每人一次四波长采集；数据目录提供 PPG 波形及独立受试者信息表。未确认重复跨日或连续 BP 记录",
+      "access": "公开下载｜CC BY 4.0；Figshare RAR 20.1 MB（文件 42344391），2026-12-25 实际完整下载 HTTP 200、MD5 匹配；目录含 180 MAT 及 Subjects Information.xlsx；未读取个人记录",
+      "use": "适合四波长单通道对照、融合及静态估压验证；与 Hb-PPG v6 参考设备/测量顺序不同，分别登记，受试者交叉重叠未核实，勿直接合并作为独立人群",
+      "url": "https://doi.org/10.6084/m9.figshare.23283518.v1",
+      "source": "https://doi.org/10.3390/bioengineering11040306",
+      "added": "2026-12-25"
     }
   ],
   "checks": [
@@ -426,6 +458,17 @@
       ],
       "sources": "作者 GitHub/论文、IEEE DataPort DOI、Binghamton 官方申请说明/CVPR 2016、PhysioNet、PubMed/Crossref、DataCite、Figshare、Zenodo",
       "note": "补收录两套既有可取数据：CRHE 作者 GitHub 当前数据29人/261 CSV，CSV范围请求206、核对SBP/DBP/时间及320信号字段表头；BP4D+ 140人，原文确认连续指套无创血压，官方机构签署协议后寄硬盘。MISSION1BP v2论文招募规模扩大但 Zenodo 仍明列1000人，保留存档协议和协议限制。DataCite日期检索2条为同一CSEM六周研究补充材料33973192/v2，无法核实原始波形；Hb-PPG v6 论文与数据DOI明确252人/PPG+袖带，但Figshare下载访问未核实，待确认再收录。麻醉诱导数据库为有创参考，排除；PhysioNet当前最新目录未发现新相关数据。Figshare/Zenodo日期接口403，覆盖不完整。"
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "partial",
+      "added": [
+        "hb-ppg-four-wavelength",
+        "cardioworks-four-wavelength-bp"
+      ],
+      "updated": [],
+      "sources": "Figshare 官方版本 API/完整下载与归档目录、DataCite 授权与日期检索、Scientific Data/Bioengineering 作者论文、PhysioNet、PubMed/Crossref、VitalVideos 官网与作者论文、Mendeley、Zenodo",
+      "note": "两套桂林 CardioWorks 四波长库的公开归档已核实：Hb-PPG v6 252 人，ZIP 46,787,781 B，含 252 MAT、252 CSV、标签表；180人 BP v1 RAR 20,089,991 B，含 180 MAT 和标签表；两份完整下载 MD5 匹配，DataCite 均标 CC BY 4.0。两库参考设备、采集顺序不同，同团队人群重叠未知；均为间歇袖带。VitalVideos Europe-1 850人及 Worldwide 官网页约6500人（论文7000人）有原始接触 PPG/面部视频和袖带，但当前官网暂停学术许可，商业授权须另议，暂不计入公共可获取目录；CN-BP/VV-Small 的 Mendeley 仅为提取的 iPPG，原始视频与访问尚待核。DataCite日期检索8条，其中腕压混合平台为模拟数据；PubMed入库0条；PhysioNet PPG目录未见新相关；Figshare近期100条未见匹配（覆盖有限）；Zenodo日期接口400。未检查个人记录。"
     }
   ]
 }
