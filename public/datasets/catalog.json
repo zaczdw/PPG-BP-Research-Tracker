@@ -352,6 +352,38 @@
       "url": "https://doi.org/10.6084/m9.figshare.23283518.v1",
       "source": "https://doi.org/10.3390/bioengineering11040306",
       "added": "2026-12-25"
+    },
+    {
+      "id": "appel-theart-ppg-device",
+      "name": "PPG Device Data（Appel & Theart）",
+      "version": "Mendeley v1（2025-01-27）；作者 GitHub 配套归档",
+      "people": "论文招募110人；Mendeley说明排除1人（109人）。GitHub归档实际108个独立波形文件编号，110个参与者信息文本；完整配对人数须进一步核对",
+      "site": "双手食指指尖｜反射式；左绿光/红外、右红光/红外",
+      "signals": "515/640/940 nm PPG，左右各2路 ADC及毫秒时间戳；硬件滤波后ADC，采样率未在论文中明确，按时间戳核对；另有 HR/SpO₂ 参考与人口统计",
+      "reference": "Beurer BM 28 HSD 右上臂间歇袖带，先测血压后取下袖带再采集 PPG；每人静态血压标签，非连续",
+      "type": "intermittent",
+      "protocol": "坐姿、手臂置于桌上，双设备同步开启、较高接触压力，110秒；室温21–23℃、低环境光。颜色与左右手位置绑定；非跨天跟踪",
+      "access": "公开下载｜Mendeley DOI 10.17632/bcb9329f6d.1（CC BY-NC 3.0）；其文件接口403，另通过论文作者 GitHub 原始发布归档实际下载4.84 MB，Git blob SHA匹配。仅检查归档目录857个PPG/时间文本、110个参与者信息文本；未读取个人记录。两发布内容不假定完全相同，商用须核查许可",
+      "use": "适合双手/多波长静态估压与肤色信号质量研究；两侧并非同一位置、只有一次袖带；按受试者分组并核查缺失文件，不用于逐搏BP验证",
+      "url": "https://github.com/FridgeMagnetPoet/Investigating-the-Design-of-a-Photoplethysmography-Device-for-Clinical-Applications",
+      "source": "https://doi.org/10.3390/s25061875",
+      "added": "2026-12-26"
+    },
+    {
+      "id": "uq-vital-signs",
+      "name": "University of Queensland Vital Signs（UQVS）",
+      "version": "2011数据 / 2012论文；University of Queensland 官方下载",
+      "people": "32 例手术监护记录；并非32例均确认具备完整PPG与袖带配对，须逐病例筛选",
+      "site": "麻醉术中接触式脉搏血氧监护 PPG；具体采集部位及波长未在数据字典明确",
+      "signals": "Philips IntelliVue MP70/MP30 的 Pleth、ECG、SpO₂、呼吸/CO₂ 等；原监护 Pleth 125 Hz，发布 CSV 经插值同步至100 Hz；未保留原始未插值数据",
+      "reference": "监护仪 NBP (Sys/Dia/Mean) 间歇袖带数值，并有 NBP (Time Remaining) 提示下次采样；少数另有有创 ART，必须与无创 NBP 分开。100 Hz存储网格不等于血压连续采样",
+      "type": "intermittent",
+      "protocol": "澳大利亚 Royal Adelaide Hospital 32例麻醉手术；约13分钟至5小时（中位105分钟）；按病例与实际有效袖带事件配对，不把保持值当逐搏真值",
+      "access": "公开下载｜CC BY-NC 3.0；作者另外允许商业产品研发，不可将数据随产品分发，打包须联系作者。官网全库约1.1 GB ZIP，也可按病例/时段 CSV下载；2026-12-26 核实官方 Case01 Full Data CSV 范围请求206，表头含 Pleth、NBP、ART 与时间字段，未读取测量记录",
+      "use": "适合术中非侵入式估压和临床域外验证；仅用实际有效袖带事件，排除有创标签及伪连续重复标签，医疗麻醉场景与日常可穿戴差异明显",
+      "url": "https://outbox.eait.uq.edu.au/uqdliu3/uqvitalsignsdataset/index.html",
+      "source": "https://doi.org/10.1213/ANE.0b013e318241f7c0",
+      "added": "2026-12-26"
     }
   ],
   "checks": [
@@ -469,6 +501,17 @@
       "updated": [],
       "sources": "Figshare 官方版本 API/完整下载与归档目录、DataCite 授权与日期检索、Scientific Data/Bioengineering 作者论文、PhysioNet、PubMed/Crossref、VitalVideos 官网与作者论文、Mendeley、Zenodo",
       "note": "两套桂林 CardioWorks 四波长库的公开归档已核实：Hb-PPG v6 252 人，ZIP 46,787,781 B，含 252 MAT、252 CSV、标签表；180人 BP v1 RAR 20,089,991 B，含 180 MAT 和标签表；两份完整下载 MD5 匹配，DataCite 均标 CC BY 4.0。两库参考设备、采集顺序不同，同团队人群重叠未知；均为间歇袖带。VitalVideos Europe-1 850人及 Worldwide 官网页约6500人（论文7000人）有原始接触 PPG/面部视频和袖带，但当前官网暂停学术许可，商业授权须另议，暂不计入公共可获取目录；CN-BP/VV-Small 的 Mendeley 仅为提取的 iPPG，原始视频与访问尚待核。DataCite日期检索8条，其中腕压混合平台为模拟数据；PubMed入库0条；PhysioNet PPG目录未见新相关；Figshare近期100条未见匹配（覆盖有限）；Zenodo日期接口400。未检查个人记录。"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "partial",
+      "added": [
+        "appel-theart-ppg-device",
+        "uq-vital-signs"
+      ],
+      "updated": [],
+      "sources": "DataCite、PubMed/Crossref、PhysioNet、Figshare/Zenodo日期接口、Mendeley v1、作者GitHub归档、Sensors 2025及UQ官方数据字典和CSV",
+      "note": "补收录两套既有可取数据：Appel双手食指多波长PPG及袖带，作者GitHub ZIP完整下载4.84 MB、Git blob SHA匹配；论文110人，Mendeley描述109，作者GitHub归档108个波形文件编号，不混为一谈。UQVS 32例术中监护，有无创间歇 NBP 与少数有创 ART；核对官网数据字典和按病例CSV实际206、表头确认，已重采样100Hz，不能当连续无创压力。AIVA Zenodo 14764535 为公开7.1GB面部视频研究存档，预印本报告10人对照但未明确存档人数、BP标签文件，暂待核实；Dresden CPT22人论文未给公开原始下载，排除。DataCite 17条为常规血压、论文/注册/汇总，未确认新增波形；PubMed入库0，Crossref首次登记前50条无新增可取数据，PhysioNet未见新增相关；Figshare近期API403、Zenodo日期查询400，覆盖有缺口。未公开任何个人数据。"
     }
   ]
 }
