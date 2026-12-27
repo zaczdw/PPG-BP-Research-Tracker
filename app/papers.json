@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24",
-  "record_count": 154,
-  "reviewed_count": 154,
+  "generated_at": "2026-12-27",
+  "record_count": 156,
+  "reviewed_count": 156,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -14227,6 +14227,191 @@
         "checked_on": "2026-12-24",
         "basis": "Research Square 2026-12-23 v2 正文及 Crossref，v1 2026-03-23 已有不同标题，本期仅收录 v2",
         "note": "2026-12-23 Research Square v2 预印本；核对正文，补充材料尚未核实。"
+      }
+    },
+    {
+      "id": "ppgbp-155-cross-dataset-analysis-of-ppg-feature-correlations-with-blood-pressure-targets",
+      "title": "Cross-Dataset Analysis of PPG Feature Correlations with Blood Pressure Targets",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-27",
+      "record_type": "paper",
+      "source": {
+        "venue": "Computing in Cardiology 2026",
+        "doi": "10.22489/CinC.2026.188",
+        "url": "https://www.cinc.org/archives/2026/pdf/CinC2026-188.pdf",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "feature stability",
+        "cross-dataset"
+      ],
+      "datasets": [
+        "PPG-BP 219人（袖带，2.1s）",
+        "VitalDB 285人（术中）",
+        "MIMIC-III-Ext-PPG 225人、MIMIC-IV Waveform 63人（ICU）；后二类与VitalDB为有创BP配对"
+      ],
+      "input_signals": [
+        "PPG 的41项形态、时间、二阶导数及脉波分解特征"
+      ],
+      "model_method": "每人最多3个片段，0.5–12 Hz；生理稳定性筛选与形态变异指数≤0.3；每人先取片段特征中位数再汇总、按队列计算 Spearman |ρ|。",
+      "main_results": "正式正文 Table 1：SBP b/a平均|ρ|0.71（0.59–0.78），d/a 0.65（0.59–0.71），PDA-A13 0.65，AX 0.63，AIgh 0.56；DBP较弱，强关联约0.44–0.49。22项SBP、15项DBP平均|ρ|>0.30；非预测误差。",
+      "calibration": {
+        "type": "未训练预测器，不涉及个体血压校准。",
+        "points": null,
+        "timing": "未报告独立个体校准；见研究性质",
+        "notes": "未训练预测器，不涉及个体血压校准。"
+      },
+      "subject_split": {
+        "status": "not applicable — feature association",
+        "notes": "按人汇总降低片段伪重复；无训练/测试或预测外部验证，不能推断个体隔离泛化。"
+      },
+      "external_validation": {
+        "status": "no predictive external validation",
+        "dataset_or_cohort": null,
+        "notes": "四队列相关性比较，不是外部预测验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "仅研究证据，不代表设备验证",
+        "inference_inputs": [
+          "PPG 的41项形态、时间、二阶导数及脉波分解特征"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "单PPG形态特征用于筛选候选；未训练或部署 BP 模型。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "无预测反归一化；相关性研究。",
+        "abp_bp_alignment": "数据库同步，未追加延迟补偿；PPG-BP为袖带BP，其他为有创BP。",
+        "abp_bp_windowing": "按PPG HR40–180、谱比>0.8、IBI CV<0.10 筛选医院片段；PPG-BP 原生片段。",
+        "abp_bp_quality_filtering": "PPG生理筛选及全队列特征变异指数；未报告用 BP 作为筛选条件。",
+        "target_dependent_calibration": "未训练预测器，不涉及个体血压校准。",
+        "window_leakage": "按人汇总降低片段伪重复；无训练/测试或预测外部验证，不能推断个体隔离泛化。",
+        "subject_leakage": "按人汇总降低片段伪重复；无训练/测试或预测外部验证，不能推断个体隔离泛化。",
+        "notes": "筛选基于 PPG 生理和形态，配对使用参考 BP；全队列特征标准差用于质控，若用于预测应只在训练数据确定尺度、阈值及特征选择，再做真正独立外部验证。总体跨人|ρ|不能证明同人动态跟踪。"
+      },
+      "notes": "正式4页全文；与初步会议摘要数据有差异，采用正式正文和 Table 1。2026-12-14 在线发布，12-26 DOI登记。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-27",
+      "dataset": [
+        "PPG-BP 219人（袖带，2.1s）",
+        "VitalDB 285人（术中）",
+        "MIMIC-III-Ext-PPG 225人、MIMIC-IV Waveform 63人（ICU）；后二类与VitalDB为有创BP配对"
+      ],
+      "inference_inputs": [
+        "PPG 的41项形态、时间、二阶导数及脉波分解特征"
+      ],
+      "study_summary": {
+        "goal": "比较哪些 PPG 特征与 SBP/DBP 的关联在不同采集队列中一致。",
+        "method": "每人最多3个片段，0.5–12 Hz；生理稳定性筛选与形态变异指数≤0.3；每人先取片段特征中位数再汇总、按队列计算 Spearman |ρ|。",
+        "results": "正式正文 Table 1：SBP b/a平均|ρ|0.71（0.59–0.78），d/a 0.65（0.59–0.71），PDA-A13 0.65，AX 0.63，AIgh 0.56；DBP较弱，强关联约0.44–0.49。22项SBP、15项DBP平均|ρ|>0.30；非预测误差。",
+        "conclusion": "b/a、d/a等二阶导特征关联跨队列较稳，但不能用相关性替代预测性能或趋势验证。",
+        "takeaway": "b/a、d/a等二阶导特征关联跨队列较稳，但不能用相关性替代预测性能或趋势验证。",
+        "deployment": "单PPG形态特征用于筛选候选；未训练或部署 BP 模型。",
+        "leakage": "筛选基于 PPG 生理和形态，配对使用参考 BP；全队列特征标准差用于质控，若用于预测应只在训练数据确定尺度、阈值及特征选择，再做真正独立外部验证。总体跨人|ρ|不能证明同人动态跟踪。",
+        "evidence_status": "正式4页全文；与初步会议摘要数据有差异，采用正式正文和 Table 1。2026-12-14 在线发布，12-26 DOI登记。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-27",
+        "basis": "Crossref 2026-12-14 online；2026-12-26 DOI 首次登记；primary-full-text",
+        "note": "正式4页全文；与初步会议摘要数据有差异，采用正式正文和 Table 1。2026-12-14 在线发布，12-26 DOI登记。"
+      }
+    },
+    {
+      "id": "ppgbp-156-cuffless-blood-pressure-estimation-using-finger-to-toe-differential-pulse-transit",
+      "title": "Cuffless Blood Pressure Estimation Using Finger-to-Toe Differential Pulse Transit Time and Random Forest Regression",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-27",
+      "record_type": "paper",
+      "source": {
+        "venue": "Computing in Cardiology 2026",
+        "doi": "10.22489/CinC.2026.527",
+        "url": "https://cinc.org/2026/Program/accepted/527.html",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "cuffless BP",
+        "dPTT",
+        "random forest",
+        "simulation"
+      ],
+      "datasets": [
+        "作者摘要：Pulse Wave Database (PWDB) 500个对象；PWDB官方库为虚拟受试者模拟脉波，具体子集/信号类型待正文确认。"
+      ],
+      "input_signals": [
+        "指端与趾端外周脉波",
+        "差分PTT相关特征、心率、PWV及年龄相关硬化特征（具体部署变量未披露）"
+      ],
+      "model_method": "指趾两位置脉波差分PTT，无近端 ECG；构建dPTT变换、反射指数、HR交互、PWV、年龄相关描述，随机森林回归。",
+      "main_results": "会议摘要：SBP/DBP MAE 6.33/4.01 mmHg，R² 0.719/0.586；PWDB模拟结果，非真人测量。",
+      "calibration": {
+        "type": "摘要未报告个体袖带校准。",
+        "points": null,
+        "timing": "未报告独立个体校准；见研究性质",
+        "notes": "摘要未报告个体袖带校准。"
+      },
+      "subject_split": {
+        "status": "reported leave-one-out (simulation)",
+        "notes": "作者摘要报告500对象留一交叉验证；特征处理是否严格折内、虚拟参数组合重复不明。"
+      },
+      "external_validation": {
+        "status": "no predictive external validation",
+        "dataset_or_cohort": null,
+        "notes": "未见真实人体、不同设备或外部队列验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "仅研究证据，不代表设备验证",
+        "inference_inputs": [
+          "指端与趾端外周脉波",
+          "差分PTT相关特征、心率、PWV及年龄相关硬化特征（具体部署变量未披露）"
+        ],
+        "current_reference_bp_required": null,
+        "notes": "需要两部位脉波，并核实PWV、年龄特征是否能在真实设备独立取得；不等于单PPG端侧测量。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "未报告",
+        "abp_bp_alignment": "未报告",
+        "abp_bp_windowing": "未报告",
+        "abp_bp_quality_filtering": "未报告",
+        "target_dependent_calibration": "摘要未报告个体袖带校准。",
+        "window_leakage": "作者摘要报告500对象留一交叉验证；特征处理是否严格折内、虚拟参数组合重复不明。",
+        "subject_leakage": "作者摘要报告500对象留一交叉验证；特征处理是否严格折内、虚拟参数组合重复不明。",
+        "notes": "PWDB为模拟资料；摘要未披露标签生成与特征计算细节，需核查是否直接使用模拟器真值（如PWV、血管参数），以及预处理、调参和特征选择是否只在训练折。"
+      },
+      "notes": "2026-12-14在线会议论文，12-26 DOI首次登记；官方会议摘要核实，正式PDF未成功取得。PWDB性质见 https://peterhcharlton.github.io/pwdb/pwdb.html 。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-27",
+      "dataset": [
+        "作者摘要：Pulse Wave Database (PWDB) 500个对象；PWDB官方库为虚拟受试者模拟脉波，具体子集/信号类型待正文确认。"
+      ],
+      "inference_inputs": [
+        "指端与趾端外周脉波",
+        "差分PTT相关特征、心率、PWV及年龄相关硬化特征（具体部署变量未披露）"
+      ],
+      "study_summary": {
+        "goal": "用远端两位置脉波差分传播时间估计无袖带BP，无需ECG。",
+        "method": "指趾两位置脉波差分PTT，无近端 ECG；构建dPTT变换、反射指数、HR交互、PWV、年龄相关描述，随机森林回归。",
+        "results": "会议摘要：SBP/DBP MAE 6.33/4.01 mmHg，R² 0.719/0.586；PWDB模拟结果，非真人测量。",
+        "conclusion": "模拟数据库上的留一MAE不能作为临床准确性证据；优先验证真实两部位同步信号与独立参考血压。",
+        "takeaway": "模拟数据库上的留一MAE不能作为临床准确性证据；优先验证真实两部位同步信号与独立参考血压。",
+        "deployment": "需要两部位脉波，并核实PWV、年龄特征是否能在真实设备独立取得；不等于单PPG端侧测量。",
+        "leakage": "PWDB为模拟资料；摘要未披露标签生成与特征计算细节，需核查是否直接使用模拟器真值（如PWV、血管参数），以及预处理、调参和特征选择是否只在训练折。",
+        "evidence_status": "2026-12-14在线会议论文，12-26 DOI首次登记；官方会议摘要核实，正式PDF未成功取得。PWDB性质见 https://peterhcharlton.github.io/pwdb/pwdb.html 。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-27",
+        "basis": "Crossref 2026-12-14 online；2026-12-26 DOI 首次登记；primary-abstract",
+        "note": "2026-12-14在线会议论文，12-26 DOI首次登记；官方会议摘要核实，正式PDF未成功取得。PWDB性质见 https://peterhcharlton.github.io/pwdb/pwdb.html 。"
       }
     }
   ]
