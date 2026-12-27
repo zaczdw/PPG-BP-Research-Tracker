@@ -384,6 +384,38 @@
       "url": "https://outbox.eait.uq.edu.au/uqdliu3/uqvitalsignsdataset/index.html",
       "source": "https://doi.org/10.1213/ANE.0b013e318241f7c0",
       "added": "2026-12-26"
+    },
+    {
+      "id": "autonomic-aging-ecg-nibp",
+      "name": "Autonomic Aging（ECG，无独立PPG）",
+      "version": "PhysioNet v1.0.0 / 2021；DOI 10.13026/2hsy-t491",
+      "people": "1,121名健康志愿者、18–92岁年龄分组；RECORDS清单1,121条",
+      "site": "胸部/肢体标准II导联 ECG；参考为手指容积钳式压力（不是独立可穿戴PPG）",
+      "signals": "同步原始 ECG 与 NIBP 压力，1 kHz WFDB；核实样本头文件为ECG或ECG1/ECG2 + NIBP (mmHg)，无独立PPG通道",
+      "reference": "Task Force Monitor 或 CNAP 500 连续无创手指动脉压力，初始化以振荡式上臂血压映射；连续压力波形，非有创ABP",
+      "type": "continuous",
+      "protocol": "德国耶拿大学医院，恒温安静环境，仰卧静息，单次约8–45分钟（平均19分钟）。不是自由活动或跨天记录",
+      "access": "公开下载｜ODbL 1.0；PhysioNet ZIP 5.2GB / WFDB分文件 / 官方公有S3。2026-12-27：RECORDS及3份头文件HTTP200；S3对应波形对象HEAD 200（5,402,406B），未读实际健康波形",
+      "use": "适合ECG-only无创BP估计的年龄分层/静息连续参考。Burgess等2026论文用其中218人比较ECG→BP模型（https://doi.org/10.1002/adsr.202500134）；不能用作PPG→BP输入验证，也不能从静息外推动态或真实手表性能。",
+      "url": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+      "source": "https://doi.org/10.13026/2hsy-t491",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "popane-ecg-icg-bp",
+      "name": "POPANE（情绪任务 ECG/ICG + 逐搏无创BP，无独立PPG）",
+      "version": "2021 OSF原始发布 / Scientific Data 2022；DOI 10.17605/OSF.IO/94BPX",
+      "people": "1,017位独立健康成人（895单次、122多次），共1,157次受试记录，18–38岁；不是全部具有配对BP/ICG，按研究与通道缺失筛选",
+      "site": "改良II导联 ECG、电极式胸部阻抗心动图 ICG（部分研究）；参考指套式血压，非独立光学PPG输入",
+      "signals": "ECG 1kHz、ICG（部分研究，1kHz）、EDA、呼吸/皮温及情绪标记；公开CSV以1kHz前值插值统一时间轴，BP并非1kHz重新测量",
+      "reference": "Finometer MIDI（研究1、2、4、5）/ NOVA（3、5、6）无创容积钳，连续逐搏SBP/DBP及部分CO/TPR；论文称仅研究1的SBP/DBP为原始信号，其余为逐搏输出，不等于连续完整压力波形；研究7无BP",
+      "type": "continuous",
+      "protocol": "2016–2019 波兰 Adam Mickiewicz University 7项实验；3或5分钟静息基线，图片/电影、演讲预备、情绪诱发与社会互动、恢复。实验标记对齐设备（含手工标记），BP覆盖及同步误差需核实。跨研究重复参与者按metadata统一身份分组",
+      "access": "公开下载｜CC BY-NC 4.0；作者网站分研究ZIP，总压缩17.7GB。2026-12-27 样本ZIP HEAD200 39,057,612B、Study3 ZIP HEAD200 2,832,902,361B，目录、论文Table 3证实CSV中ECG及SBP/DBP；未读取个人记录。另有OSF入口",
+      "use": "适合ECG或胸部ICG研究情绪/应激中BP变化，验证逐搏趋势；不能做PPG-only预测或把插值保持值视作逐采样BP。按研究、设备、标记同步和实际配对筛选，非临床高血压人群。",
+      "url": "https://data.psychosensing.psnc.pl/popane/",
+      "source": "https://doi.org/10.1038/s41597-021-01117-0",
+      "added": "2026-12-27"
     }
   ],
   "checks": [
@@ -512,6 +544,17 @@
       "updated": [],
       "sources": "DataCite、PubMed/Crossref、PhysioNet、Figshare/Zenodo日期接口、Mendeley v1、作者GitHub归档、Sensors 2025及UQ官方数据字典和CSV",
       "note": "补收录两套既有可取数据：Appel双手食指多波长PPG及袖带，作者GitHub ZIP完整下载4.84 MB、Git blob SHA匹配；论文110人，Mendeley描述109，作者GitHub归档108个波形文件编号，不混为一谈。UQVS 32例术中监护，有无创间歇 NBP 与少数有创 ART；核对官网数据字典和按病例CSV实际206、表头确认，已重采样100Hz，不能当连续无创压力。AIVA Zenodo 14764535 为公开7.1GB面部视频研究存档，预印本报告10人对照但未明确存档人数、BP标签文件，暂待核实；Dresden CPT22人论文未给公开原始下载，排除。DataCite 17条为常规血压、论文/注册/汇总，未确认新增波形；PubMed入库0，Crossref首次登记前50条无新增可取数据，PhysioNet未见新增相关；Figshare近期API403、Zenodo日期查询400，覆盖有缺口。未公开任何个人数据。"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "partial",
+      "added": [
+        "autonomic-aging-ecg-nibp",
+        "popane-ecg-icg-bp"
+      ],
+      "updated": [],
+      "sources": "DataCite日期检索、PubMed/Crossref、PhysioNet公开目录与WFDB头文件/官方S3、Figshare近期API、Zenodo日期接口、Scientific Data作者论文及POPANE官方站、Wiley ECG估压论文、Mendeley",
+      "note": "补收录两套可取的非PPG补充数据（ECG/ICG输入，非独立PPG）：Autonomic Aging 1,121人静息ECG与连续无创压力，验证官方RECORDS、头文件及S3波形对象可访问，已有ECG-only估压应用；POPANE 1,017位独立成人、1,157次记录，研究1–6含Finometer逐搏无创BP，研究7无BP，核实官方样本/Study3 ZIP HEAD及论文通道结构。POPANE不是全库均完整配对，逐搏标签不同于连续完整压力波形。DataCite 44条（含重复DOI）未发现符合新发布，PPG-Sport为心率研究；PubMed入库0，Crossref首次登记前50条无新确认可取波形；Figshare近期100条标题无相关命中，Zenodo日期接口400。AIVA的档案人数、配对BP标签未知仍待核；HeartCycle以超声为参考、Finger-PIP为脉搏替代波形，无独立BP参考确证，不纳入。未读取个人级健康记录，不新增默认建模窗。"
     }
   ]
 }
