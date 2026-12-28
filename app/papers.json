@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27",
-  "record_count": 156,
-  "reviewed_count": 156,
+  "generated_at": "2026-12-28T00:06:17.080921+00:00",
+  "record_count": 157,
+  "reviewed_count": 157,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -14412,6 +14412,104 @@
         "checked_on": "2026-12-27",
         "basis": "Crossref 2026-12-14 online；2026-12-26 DOI 首次登记；primary-abstract",
         "note": "2026-12-14在线会议论文，12-26 DOI首次登记；官方会议摘要核实，正式PDF未成功取得。PWDB性质见 https://peterhcharlton.github.io/pwdb/pwdb.html 。"
+      }
+    },
+    {
+      "id": "ppgbp-157-hilo-lens-smartphone-fingertip-ppg-hypertension-range-home-cohort",
+      "title": "Detection of hypertension-range blood pressure at home using fingertip photoplethysmography from a smartphone camera: a real-world cohort study of 8,573 cuffless monitor users",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-28",
+      "record_type": "paper",
+      "source": {
+        "venue": "medRxiv (preprint)",
+        "doi": "10.64898/2026.12.23.26371340",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.12.23.26371340v1",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "smartphone PPG",
+        "hypertension-range screening",
+        "real-world validation",
+        "calibration-free"
+      ],
+      "datasets": [
+        "Hilo/Aktiia 商用系统居家回顾性队列：2026-03-26至11-19，8688名有配对记录且未纳入开发集的用户；8573名符合条件，每人首个合格配对，18种iPhone；平均年龄55.6岁、女性29.3%。",
+        "参考：Hilo 上臂袖带3次读数均值，腕带校准完成后测Lens，距末次袖带中位181 s（IQR115–310），首次袖带至Lens≤599 s；单次居家静态参考，非同步ABP。",
+        "人口学等对照模型：独立31041名用户143632次测量拟合梯度提升回归树；并非Lens训练样本量。"
+      ],
+      "input_signals": [
+        "指端手机后摄 PPG（30 s，采样频率未报告）",
+        "年龄、性别、身高、体重"
+      ],
+      "model_method": "Hilo Lens v3.3：iPhone 后摄像头采集指端 PPG，质量检查后提取波形特征，联合年龄、性别、身高、体重估计 SBP/DBP；三次30 s采集，主分析仅第一段。专有模型结构、训练预处理细节未公开。",
+      "main_results": "全8573人，SBP/DBP/任一≥135/85 mmHg 的 AUROC 0.718/0.731/0.718，人口学对照0.629/0.614/0.602；任一阈值灵敏度68.2%、特异度63.0%。合并最多90 s较30 s AUC仅增约0.004/0.005。排除阈值±8 mmHg后合并AUC 0.830，但去掉55.6%样本。未报告总体SBP/DBP MAE。",
+      "calibration": {
+        "type": "calibration-free (Lens)",
+        "points": 0,
+        "timing": "袖带参考先于Lens，但不用于Lens校准",
+        "notes": "Lens免个体袖带校准；前置袖带为另一产品腕带校准及本研究参考，作者称未输入Lens算法。"
+      },
+      "subject_split": {
+        "status": "reported subject-disjoint",
+        "notes": "作者明确排除Lens开发用户；每人仅第一个合格配对，人口学对照在不同用户拟合。训练队列规模/去重实现未公开。"
+      },
+      "external_validation": {
+        "status": "held-out real-world cohort",
+        "dataset_or_cohort": "Hilo users (8573)",
+        "notes": "独立于开发用户的真实世界内部验证，18款兼容iPhone；非独立厂商或外部人群，选择已购买Hilo并完成配对用户。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "真实世界筛查评估，尚非完整绝对准确性验证",
+        "inference_inputs": [
+          "指端手机后摄 PPG（30 s，采样频率未报告）",
+          "年龄、性别、身高、体重"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "仅需手机指端PPG及人口学资料；无袖带输入。但筛查性能中等，未证明绝对BP准确性、动态趋势或诊断效能；无公开模型。"
+      },
+      "leakage_audit": {
+        "risk_level": "unknown",
+        "abp_bp_denormalization": "专有算法未披露；作者声明无需当前袖带",
+        "abp_bp_alignment": "非同步：袖带后中位181s；无ABP对齐",
+        "abp_bp_windowing": "预定首段30s；非ABP切窗",
+        "abp_bp_quality_filtering": "Lens信号质控与袖带参考质量分别检查；专有细节未披露。近阈值排除仅敏感性分析。",
+        "target_dependent_calibration": "Lens免个体袖带校准；前置袖带为另一产品腕带校准及本研究参考，作者称未输入Lens算法。",
+        "window_leakage": "主分析每人1配对；训练预处理未公开",
+        "subject_leakage": "作者明确排除Lens开发用户；每人仅第一个合格配对，人口学对照在不同用户拟合。训练队列规模/去重实现未公开。",
+        "notes": "主分析无参考阈值排除；作者称无袖带输入且开发/测试用户分离。专有预处理和训练无法独立复核；阈值敏感性分析以真值排除近阈值人群，非部署质量筛选；ROC最优截点在测试集选择，偏乐观。"
+      },
+      "notes": "2026-12-23 medRxiv v1预印本，12-28检索补收录；已核实35页全文、表2/3和补表S3。另两项CALFREE/COYOTE配套研究正文未取得，不计入。厂商参与研究，非同行评议。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-28",
+      "dataset": [
+        "Hilo/Aktiia 商用系统居家回顾性队列：2026-03-26至11-19，8688名有配对记录且未纳入开发集的用户；8573名符合条件，每人首个合格配对，18种iPhone；平均年龄55.6岁、女性29.3%。",
+        "参考：Hilo 上臂袖带3次读数均值，腕带校准完成后测Lens，距末次袖带中位181 s（IQR115–310），首次袖带至Lens≤599 s；单次居家静态参考，非同步ABP。",
+        "人口学等对照模型：独立31041名用户143632次测量拟合梯度提升回归树；并非Lens训练样本量。"
+      ],
+      "inference_inputs": [
+        "指端手机后摄 PPG（30 s，采样频率未报告）",
+        "年龄、性别、身高、体重"
+      ],
+      "study_summary": {
+        "goal": "比较手机指端PPG结合人口学的免校准数值估压与人口学/HR对照，用于识别居家袖带高血压范围。",
+        "method": "Hilo Lens v3.3：iPhone 后摄像头采集指端 PPG，质量检查后提取波形特征，联合年龄、性别、身高、体重估计 SBP/DBP；三次30 s采集，主分析仅第一段。专有模型结构、训练预处理细节未公开。",
+        "results": "全8573人，SBP/DBP/任一≥135/85 mmHg 的 AUROC 0.718/0.731/0.718，人口学对照0.629/0.614/0.602；任一阈值灵敏度68.2%、特异度63.0%。合并最多90 s较30 s AUC仅增约0.004/0.005。排除阈值±8 mmHg后合并AUC 0.830，但去掉55.6%样本。未报告总体SBP/DBP MAE。",
+        "conclusion": "PPG可提供超出人口学及HR的信息，但居家筛查只能中等区分，单次阈值不等于临床确诊。",
+        "takeaway": "全人群AUC约0.72，近阈值排除会夸大表面表现；延长至90 s改善有限，不能以AUC代替MAE或同人变化验证。",
+        "deployment": "仅需手机指端PPG及人口学资料；无袖带输入。但筛查性能中等，未证明绝对BP准确性、动态趋势或诊断效能；无公开模型。",
+        "leakage": "主分析无参考阈值排除；作者称无袖带输入且开发/测试用户分离。专有预处理和训练无法独立复核；阈值敏感性分析以真值排除近阈值人群，非部署质量筛选；ROC最优截点在测试集选择，偏乐观。",
+        "evidence_status": "2026-12-23 medRxiv v1预印本，12-28检索补收录；已核实35页全文、表2/3和补表S3。另两项CALFREE/COYOTE配套研究正文未取得，不计入。厂商参与研究，非同行评议。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-28",
+        "basis": "medRxiv v1 原文 2026-12-23 posted；primary-full-text",
+        "note": "2026-12-23 medRxiv v1预印本，12-28检索补收录；已核实35页全文、表2/3和补表S3。另两项CALFREE/COYOTE配套研究正文未取得，不计入。厂商参与研究，非同行评议。"
       }
     }
   ]
