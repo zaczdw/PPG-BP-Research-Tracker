@@ -416,6 +416,38 @@
       "url": "https://data.psychosensing.psnc.pl/popane/",
       "source": "https://doi.org/10.1038/s41597-021-01117-0",
       "added": "2026-12-27"
+    },
+    {
+      "id": "cas-bp-siat",
+      "name": "CAS-BP（中科院深圳先进院 Dataset-1）",
+      "version": "2023 JBHI；DOI 10.1109/JBHI.2023.3278168，作者GitHub发布样本及申请表",
+      "people": "可申请子集1,272人（SIAT）；全研究3,077人，华为Dataset-2的1,805人不公开。公开样本实际2人×12次，并非全库；完整配对人数待申请后核验。",
+      "site": "右食指按压手表四波长光学PPG传感器，左腕及右拇指ECG电极，左腕桡动脉压电PPW；光学传感器具体透/反射和波长数值待核实。",
+      "signals": "IR、红、黄、蓝四通道PPG及ECG 1,000 Hz；PPW 200 Hz。原始CSV（ppg_ecg.csv、ppw.csv）、相对时间、配对袖带及人口学标签（desc.csv）。",
+      "reference": "左上臂双观察者听诊水银袖带，观察者差≤5 mmHg取均值，否则重测。采波前后各记录SBP/DBP；间歇参考，不是PPW绝对压力或连续ABP。",
+      "type": "intermittent",
+      "protocol": "第0、7、14、21天，每天计划3次；每次先听诊，再左腕佩戴华为原型表同步采约2分钟，结束后再听诊。脱落与信号质量剔除导致并非每人12次。",
+      "access": "申请获取｜GitHub提供2人24次记录示例，作者树核实24套PPG/ECG、PPW、标签文件，样本波形HEAD200、6,077,027 B；完整Dataset-1须提交官方PDF（PI资历、CV、研究计划、签名）由作者审批。DUA明确非商业、非诊断、不得与其他数据源合并、不得转授。未申请，不保证审批。",
+      "use": "适合评估免校准与历史校准、跨周漂移和个体变化，训练/验证按人隔离，校准仅用先前记录。产品开发或公司商业研究须另获许可；不把前后袖带间插值视为连续真值。",
+      "url": "https://github.com/zdzdliu/CAS-BP#data-access",
+      "source": "https://doi.org/10.1109/JBHI.2023.3278168",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "vitaldb-nibp",
+      "name": "VitalDB（原始库中PPG＋间歇NIBP子集）",
+      "version": "2017起发布，Scientific Data 2022；DOI 10.1038/s41597-022-01411-5，官方API轨道索引2026-12-28核查",
+      "people": "官方API全库6,388手术病例、6,090独立患者；按caseid统计5,571病例同时存在PLETH、NIBP_SBP、NIBP_DBP及NIBP_MBP轨道，非5,571独立患者或有效配对人数，实际可用人数待质控及患者去重。",
+      "site": "手术患者临床脉搏血氧监护PPG（GE Tram-Rac 4A/SNUADC）；具体探头部位及波长未在轨道表注明。",
+      "signals": "SNUADC/PLETH 500 Hz，ECG II/V5 500 Hz及其他监护信号依病例可取；Solar8000数字NIBP和其他数值按原监护时间戳存储，不能按1–7 s数值更新等同袖带测量间隔。",
+      "reference": "Solar8000/NIBP_SBP、NIBP_DBP、NIBP_MBP 非侵入式离散袖带读数。原库另含SNUADC/ART、FEM等有创压力，非本条参考。需核查新袖带测量事件、延迟/保持值和真实配对。",
+      "type": "intermittent",
+      "protocol": "韩国首尔大学医院非心脏外科麻醉/手术常规及急诊监护，多设备相同病例时间原点。采集条件与药物/麻醉影响不同于可穿戴日常；实际有效参考事件按病例核验。",
+      "access": "公开下载｜当前官方API及说明CC BY 4.0；无需key；/trks gzip CSV轨道索引及/{tid}原始轨道，另有每病例parquet/vital。核实同一病例PPG、SBP、DBP三对象HEAD200，未读取健康记录。可先筛选轨道列表减少下载。",
+      "use": "适用于围术期领域对照、PPG与无创袖带实测事件的误差/变化评价。若模型已训练PulseDB VitalDB分区，必须排除重叠病例/患者；不能作为独立外部集或以重复显示的NIBP值评估逐搏BP。",
+      "url": "https://api.vitaldb.net/",
+      "source": "https://doi.org/10.1038/s41597-022-01411-5",
+      "added": "2026-12-28"
     }
   ],
   "checks": [
@@ -555,6 +587,17 @@
       "updated": [],
       "sources": "DataCite日期检索、PubMed/Crossref、PhysioNet公开目录与WFDB头文件/官方S3、Figshare近期API、Zenodo日期接口、Scientific Data作者论文及POPANE官方站、Wiley ECG估压论文、Mendeley",
       "note": "补收录两套可取的非PPG补充数据（ECG/ICG输入，非独立PPG）：Autonomic Aging 1,121人静息ECG与连续无创压力，验证官方RECORDS、头文件及S3波形对象可访问，已有ECG-only估压应用；POPANE 1,017位独立成人、1,157次记录，研究1–6含Finometer逐搏无创BP，研究7无BP，核实官方样本/Study3 ZIP HEAD及论文通道结构。POPANE不是全库均完整配对，逐搏标签不同于连续完整压力波形。DataCite 44条（含重复DOI）未发现符合新发布，PPG-Sport为心率研究；PubMed入库0，Crossref首次登记前50条无新确认可取波形；Figshare近期100条标题无相关命中，Zenodo日期接口400。AIVA的档案人数、配对BP标签未知仍待核；HeartCycle以超声为参考、Finger-PIP为脉搏替代波形，无独立BP参考确证，不纳入。未读取个人级健康记录，不新增默认建模窗。"
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "partial",
+      "added": [
+        "cas-bp-siat",
+        "vitaldb-nibp"
+      ],
+      "updated": [],
+      "sources": "DataCite日期检索、PubMed/Crossref、PhysioNet目录、Figshare近期API、Zenodo日期检索、CAS-BP作者GitHub及官方申请表/论文、VitalDB API轨道索引与官方字典",
+      "note": "补收录两套老发布但此前未列入的数据：CAS-BP Dataset-1可申请1,272人，公开2人24记录样本；正式DUA限非商业、非诊断研究。VitalDB无创参考子集，官方API全库6,388病例/6,090人，官方轨道索引统计5,571病例四类PPG/NIBP轨道共存，不是独立人数或有效配对数，三轨道HEAD200；不混入有创ABP。DataCite近期8条无相关新可取血压波形，OpenNeuro认知负荷数据无确证BP；PubMed入库0，Crossref首次登记前50条无新确认；Figshare近期100条标题无相关命中；Zenodo日期接口403，覆盖有限。SHIMMER论文50记录/6人，作者仅释出一例演示，无完整库获取途径及许可，暂不纳入；Aguet麻醉诱导库参考为有创桡动脉插管，排除；Hilo Lens论文无公开波形获取途径，不纳入。未读取个人级健康记录，不新增默认建模窗。"
     }
   ]
 }
