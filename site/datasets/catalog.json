@@ -598,6 +598,14 @@
       "updated": [],
       "sources": "DataCite日期检索、PubMed/Crossref、PhysioNet目录、Figshare近期API、Zenodo日期检索、CAS-BP作者GitHub及官方申请表/论文、VitalDB API轨道索引与官方字典",
       "note": "补收录两套老发布但此前未列入的数据：CAS-BP Dataset-1可申请1,272人，公开2人24记录样本；正式DUA限非商业、非诊断研究。VitalDB无创参考子集，官方API全库6,388病例/6,090人，官方轨道索引统计5,571病例四类PPG/NIBP轨道共存，不是独立人数或有效配对数，三轨道HEAD200；不混入有创ABP。DataCite近期8条无相关新可取血压波形，OpenNeuro认知负荷数据无确证BP；PubMed入库0，Crossref首次登记前50条无新确认；Figshare近期100条标题无相关命中；Zenodo日期接口403，覆盖有限。SHIMMER论文50记录/6人，作者仅释出一例演示，无完整库获取途径及许可，暂不纳入；Aguet麻醉诱导库参考为有创桡动脉插管，排除；Hilo Lens论文无公开波形获取途径，不纳入。未读取个人级健康记录，不新增默认建模窗。"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "partial",
+      "added": [],
+      "updated": [],
+      "sources": "DataCite日期检索、Crossref首次登记、Europe PMC入库、PubMed ESearch、PhysioNet PPG目录、Figshare近期API及官方DOI入口、公开检索（含Zenodo）",
+      "note": "今日无新增已核实可取条目。DataCite 21条（含重复DOI），发现双波长PPG／ECG／压力脉搏波数据集v2（10.6084/m9.figshare.33033332.v2，12月28日更新）：作者元数据称111人576条4秒原始释放片段、其中102人460条质控子集，1000Hz；登记血压但参考方式、配对和实际可下载文件未核实，暂不纳入；压力脉搏波不能直接当连续无创血压。其余为临床汇总、软件、旧数据等。Crossref首登前60条无新增确证，Europe PMC入库0，PhysioNet PPG目录未见新的符合条目。PubMed接口返回数据库不支持；Figshare近期API403、候选官方落地页未能访问，Zenodo官方日期接口昨日403，本次仅公开检索及DataCite交叉核查，覆盖有限。保留现有28套、9套连续（含逐搏）无创参考，未读取个人级健康记录，不新增默认建模窗。"
     }
   ]
 }
