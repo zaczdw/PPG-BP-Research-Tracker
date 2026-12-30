@@ -606,6 +606,14 @@
       "updated": [],
       "sources": "DataCite日期检索、Crossref首次登记、Europe PMC入库、PubMed ESearch、PhysioNet PPG目录、Figshare近期API及官方DOI入口、公开检索（含Zenodo）",
       "note": "今日无新增已核实可取条目。DataCite 21条（含重复DOI），发现双波长PPG／ECG／压力脉搏波数据集v2（10.6084/m9.figshare.33033332.v2，12月28日更新）：作者元数据称111人576条4秒原始释放片段、其中102人460条质控子集，1000Hz；登记血压但参考方式、配对和实际可下载文件未核实，暂不纳入；压力脉搏波不能直接当连续无创血压。其余为临床汇总、软件、旧数据等。Crossref首登前60条无新增确证，Europe PMC入库0，PhysioNet PPG目录未见新的符合条目。PubMed接口返回数据库不支持；Figshare近期API403、候选官方落地页未能访问，Zenodo官方日期接口昨日403，本次仅公开检索及DataCite交叉核查，覆盖有限。保留现有28套、9套连续（含逐搏）无创参考，未读取个人级健康记录，不新增默认建模窗。"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "partial",
+      "added": [],
+      "updated": [],
+      "sources": "DataCite日期检索、Crossref首次登记、PubMed入库、PhysioNet PPG目录、Zenodo日期接口与具体记录、Figshare近期API、公开关键词检索",
+      "note": "今日无新增确认可取条目。DataCite 58条（含重复DOI），发现新发布FIM-PPG8（10.5281/zenodo.25741006）：八波长（525–940 nm）反射指端PPG、轴向接触力和惯性信号共用设备时钟，作者报告300秒测试光学帧率200.044Hz、10名分级接触力志愿者，数据CC BY 4.0；未见独立无创BP参考及配对标签，具体Zenodo记录API403，暂不纳入，仅可作为压力与信号质量研究候选。双波长PPG/ECG/PPW（10.6084/m9.figshare.33033332.v2）仍缺BP参考方式及文件可取确证。另一长期腕部PPG+ECG房颤库仅见高血压分级，不确认同步数值参考；不纳入。PubMed入库0，Crossref首登前50条无新增确证，PhysioNet PPG目录未见符合的新库，Zenodo日期查询0（指定联合关键词），Figshare近期接口403，覆盖有缺口；未获取液体负荷多模态波形研究PMC13916826具体数据说明。其余DataCite记录为统计、软件、旧版本或非BP目标。仍28套，9套连续（含逐搏），未读取个人级记录，不新增默认建模窗。"
     }
   ]
 }
