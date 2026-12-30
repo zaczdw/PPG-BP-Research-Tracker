@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T00:06:17.080921+00:00",
-  "record_count": 157,
-  "reviewed_count": 157,
+  "generated_at": "2026-12-30T00:04:47.495320+00:00",
+  "record_count": 158,
+  "reviewed_count": 158,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -14510,6 +14510,98 @@
         "checked_on": "2026-12-28",
         "basis": "medRxiv v1 原文 2026-12-23 posted；primary-full-text",
         "note": "2026-12-23 medRxiv v1预印本，12-28检索补收录；已核实35页全文、表2/3和补表S3。另两项CALFREE/COYOTE配套研究正文未取得，不计入。厂商参与研究，非同行评议。"
+      }
+    },
+    {
+      "id": "ppgbp-158-nigot-sondej-review-cuffless-blood-pressure-measurement",
+      "title": "Review of methods and technical solutions for cuffless blood pressure measurement",
+      "year": 2026,
+      "first_reported_in_daily": "2026-12-30",
+      "record_type": "review",
+      "source": {
+        "venue": "Metrology and Measurement Systems",
+        "doi": "10.24425/mms.2026.1072",
+        "url": "https://wydawnictwo.pan.pl/index.php/mms/article/view/1072",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "review",
+        "calibration",
+        "validation protocols",
+        "wearable sensors"
+      ],
+      "datasets": [
+        "2020–2025年既有研究、另含基础早期文献；代表性选择，非独立新受试者数据。"
+      ],
+      "input_signals": [
+        "PPG／多波长PPG",
+        "ECG",
+        "iPPG",
+        "MEMS／BCG／SCG",
+        "BioZ",
+        "超声、微波、压力与应变"
+      ],
+      "model_method": "代表性技术综述：检索Scopus、Web of Science、IEEE Xplore及PubMed，比较2020–2025年报告样本量和参考BP误差的研究，部分方法按相关性仅选前15篇；含早期基础文献。表2对比传感器、可穿戴性及校准需求，补表S1–S12列不同方法的实证研究。非穷尽系统综述或定量合并分析。",
+      "main_results": "作者认为单部位PWA-PPG、PPG/ECG的PAT/PTT及MEMS较适合可穿戴。PWA研究包括个位数受试者到大型医院数据库，采集多为几分钟，少数24小时；不同研究的参考、误差及校准方案不可直接比较。多数方法面临个体与周期性校准、日常运动、长期漂移及跨人群泛化问题。无新模型或合并MAE/ME/SD。",
+      "calibration": {
+        "type": "not applicable",
+        "points": null,
+        "timing": "not applicable",
+        "notes": "综述覆盖各方法；无统一校准流程。"
+      },
+      "subject_split": {
+        "status": "not applicable",
+        "notes": "无自身模型；各论文划分须独立审计。"
+      },
+      "external_validation": {
+        "status": "not applicable",
+        "dataset_or_cohort": null,
+        "notes": "非独立验证研究。"
+      },
+      "deployment": {
+        "level": "not-a-bp-estimator",
+        "judgment": "可穿戴技术与验证设计综述",
+        "inference_inputs": [],
+        "current_reference_bp_required": null,
+        "notes": "技术选型和验证设计参考，非可部署估压模型。作者建议按参考仪器、校准、姿势与动态变化、个体分离、外部验证、质量筛选及预处理统一报告；不能以单一数值达标代替临床标准完整协议。"
+      },
+      "leakage_audit": {
+        "risk_level": "not applicable",
+        "abp_bp_denormalization": "not applicable",
+        "abp_bp_alignment": "not applicable",
+        "abp_bp_windowing": "not applicable",
+        "abp_bp_quality_filtering": "not applicable",
+        "target_dependent_calibration": "not applicable",
+        "window_leakage": "not applicable",
+        "subject_leakage": "not applicable",
+        "notes": "综述无自身模型训练/测试或标签使用；被引试验参照物、个体划分、校准、标签依赖及误差定义须逐篇核对，不把汇总表视为无泄漏或标准认证。排序取前15可能引入选择偏差。"
+      },
+      "notes": "Nigot & Sondej，Metrology and Measurement Systems 33(4)，1–65，原文载明2026-12-12上线；Crossref 2026-12-29首次登记，12-30补收录。核实出版方65页PDF（§3、§5.1–5.3、§6及补表）。综述性质，不是新增临床验证或正式标准。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2026-12-30",
+      "dataset": [
+        "2020–2025年既有研究、另含基础早期文献；代表性选择，非独立新受试者数据。"
+      ],
+      "inference_inputs": [],
+      "study_summary": {
+        "goal": "比较无袖带BP技术、校准需求、验证方法及可穿戴设备工程适用性。",
+        "method": "代表性技术综述：检索Scopus、Web of Science、IEEE Xplore及PubMed，比较2020–2025年报告样本量和参考BP误差的研究，部分方法按相关性仅选前15篇；含早期基础文献。表2对比传感器、可穿戴性及校准需求，补表S1–S12列不同方法的实证研究。非穷尽系统综述或定量合并分析。",
+        "results": "作者认为单部位PWA-PPG、PPG/ECG的PAT/PTT及MEMS较适合可穿戴。PWA研究包括个位数受试者到大型医院数据库，采集多为几分钟，少数24小时；不同研究的参考、误差及校准方案不可直接比较。多数方法面临个体与周期性校准、日常运动、长期漂移及跨人群泛化问题。无新模型或合并MAE/ME/SD。",
+        "conclusion": "应结合可穿戴设备实际限制、个体差异及动态场景验证；目前研究方案和验证口径差异仍大。",
+        "takeaway": "重点看补表S6和§5.3：分开报告绝对偏差、误差离散程度与同人动态变化；核实校准和测试时间独立、受试者隔离及真实场景覆盖。",
+        "deployment": "技术选型和验证设计参考，非可部署估压模型。作者建议按参考仪器、校准、姿势与动态变化、个体分离、外部验证、质量筛选及预处理统一报告；不能以单一数值达标代替临床标准完整协议。",
+        "leakage": "综述无自身模型训练/测试或标签使用；被引试验参照物、个体划分、校准、标签依赖及误差定义须逐篇核对，不把汇总表视为无泄漏或标准认证。排序取前15可能引入选择偏差。",
+        "evidence_status": "Nigot & Sondej，Metrology and Measurement Systems 33(4)，1–65，原文载明2026-12-12上线；Crossref 2026-12-29首次登记，12-30补收录。核实出版方65页PDF（§3、§5.1–5.3、§6及补表）。综述性质，不是新增临床验证或正式标准。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2026-12-30",
+        "basis": "出版方PDF第1页明确2026-12-12 available online；Crossref首次登记2026-12-29",
+        "note": "Nigot & Sondej，Metrology and Measurement Systems 33(4)，1–65，原文载明2026-12-12上线；Crossref 2026-12-29首次登记，12-30补收录。核实出版方65页PDF（§3、§5.1–5.3、§6及补表）。综述性质，不是新增临床验证或正式标准。"
       }
     }
   ]
