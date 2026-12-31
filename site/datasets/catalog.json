@@ -448,6 +448,54 @@
       "url": "https://api.vitaldb.net/",
       "source": "https://doi.org/10.1038/s41597-022-01411-5",
       "added": "2026-12-28"
+    },
+    {
+      "id": "mspm-notre-dame",
+      "name": "MSPM（Multi-Site Physiological Monitoring）",
+      "version": "2023发布；2024论文 arXiv:2402.02224",
+      "people": "103名受试者、103次会话；全部传感器与摄像机正常的PTT分析子集87人。",
+      "site": "指尖血氧仪；后颈、双侧肱三头肌、前臂、膝及踝的9个接触式反射PPG传感器；多视角面部及全身视频。",
+      "signals": "9个MAX30101红光／近红外PPG 400 Hz；Contec CMS50EA血氧仪60 Hz心率/SpO₂；RGB相机视频（主视角90 fps）、手机及眼部近红外视频30 fps。",
+      "reference": "Omron Evolv无创袖带SBP/DBP；每会话计划3次：初始、屏气期间、活动结束。非连续BP波形。",
+      "type": "intermittent",
+      "protocol": "坐位单次平均约14分钟；抬手、引导呼吸、屏气、游戏、观看视频及光照扰动，三次袖带BP按任务时序配对；屏气中与PPG同步采集，不能将间歇BP插值作为连续真值。",
+      "access": "机构申请｜官方Notre Dame CVRL目录及签署协议PDF均可访问；由研究机构提交签署授权协议至cvrl@nd.edu，个案审批，通过后网上免费下载。未申请。",
+      "use": "适合多部位接触PPG、PTT、rPPG及屏气前后个体血压变化。协议限内部研究，禁止未获批修改、商业使用、转发；申请主要面向人脸识别研究，血压项目用途应先确认许可。",
+      "url": "https://cvrl.nd.edu/projects/data/",
+      "source": "https://arxiv.org/abs/2402.02224",
+      "added": "2026-12-31"
+    },
+    {
+      "id": "mc-med-nibp",
+      "name": "MC-MED（Stanford急诊PPG＋间歇BP子集）",
+      "version": "PhysioNet v1.0.1（2025-09-25），DOI 10.13026/wvyw-g663",
+      "people": "全库70,545名成人、118,385次急诊就诊。Physio-HNet论文急诊外部评估子集9,039人（10,001次就诊）；该子集并非全库可配对BP人数，实际按人及有效记录核验。",
+      "site": "Stanford急诊Philips IntelliVue床旁监护PPG；部位、波长、透/反射及原始采样率未在库说明统一注明，须按设备和WFDB头核验。",
+      "signals": "原始WFDB ECG、Pleth PPG、呼吸波形（多段、各自时间戳），分钟级SBP/DBP/MAP、HR、SpO₂等数值，区分Monitor和Chart来源。",
+      "reference": "Physio-HNet论文将该库压力任务标为NBP-S/D/M；官方数值表提供SBP/DBP/MAP但未逐条注明血压技术及袖带设备。仅使用能确认无创来源的新测量事件；分钟平均或保持值非连续无创波形。",
+      "type": "intermittent",
+      "protocol": "2020–2022常规成人急诊监护，按就诊关联床旁波形与时间戳数值；存在脱落、重复测量和缺测，作者提供按人随机及时间分割。",
+      "access": "申请获取｜PhysioNet credentialed access，完成认证、要求的伦理培训并签署Credentialed Health Data DUA 1.5.0；官方v1.0.1页面及文件说明已核实；未申请或下载患者数据。",
+      "use": "适用于急诊场景外部验证和长时PPG表征；需确认袖带来源、实际时间对齐及训练重叠（如AnyPPG已用此库），不能直接按分钟级数值当作连续BP。用途按DUA，不转发。",
+      "url": "https://physionet.org/content/mc-med/1.0.1/",
+      "source": "https://arxiv.org/abs/2612.43871",
+      "added": "2026-12-31"
+    },
+    {
+      "id": "mover-nibp",
+      "name": "MOVER（UC Irvine围术期PPG＋间歇NIBP子集）",
+      "version": "UCI 2023 release；DOI 10.24432/C5VS5G",
+      "people": "全库58,799独立患者、83,468手术；Physio-HNet外部评估子集8,463人（8,553病例），不等于全库有效NIBP配对人数。",
+      "site": "手术室脉搏血氧监护PPG；Bernoulli采集系统，探头部位、波长及原始采样率须按波形文件核实。",
+      "signals": "实时ECG、脉搏血氧（PPG）波形；部分有创动脉波形另存；EHR时间戳数值（SIS Patient vitals非侵入式SBP/DBP/MAP，EPIC测量表等）。",
+      "reference": "非侵入式NIBP袖带数值；原库包含有创A-line，必须排除有创压力及重复保持的数值。具体袖带设备及事件间隔按文件核查；非连续无创波形。",
+      "type": "intermittent",
+      "protocol": "2015–2022 UCI成人手术常规监护，分SIS/EPIC EHR子集，按手术病例与时间戳连接高保真波形，可能有麻醉及血管活性药等混杂。",
+      "access": "申请获取｜官方门户https://mover.ics.uci.edu/download.html 申请表及DUA可达，研究用途、不得转发，公开发表结果须公开分析代码；门户提示部分波形增益已知错误、修正待通知。未提交申请或下载。",
+      "use": "适合围术期NIBP实测事件外部验证；先核验波形增益、时间配对、参考来源，逐人隔离，不作为日常可穿戴或连续无创测量验证。",
+      "url": "https://mover.ics.uci.edu/download.html",
+      "source": "https://doi.org/10.24432/C5VS5G",
+      "added": "2026-12-31"
     }
   ],
   "checks": [
@@ -614,6 +662,18 @@
       "updated": [],
       "sources": "DataCite日期检索、Crossref首次登记、PubMed入库、PhysioNet PPG目录、Zenodo日期接口与具体记录、Figshare近期API、公开关键词检索",
       "note": "今日无新增确认可取条目。DataCite 58条（含重复DOI），发现新发布FIM-PPG8（10.5281/zenodo.25741006）：八波长（525–940 nm）反射指端PPG、轴向接触力和惯性信号共用设备时钟，作者报告300秒测试光学帧率200.044Hz、10名分级接触力志愿者，数据CC BY 4.0；未见独立无创BP参考及配对标签，具体Zenodo记录API403，暂不纳入，仅可作为压力与信号质量研究候选。双波长PPG/ECG/PPW（10.6084/m9.figshare.33033332.v2）仍缺BP参考方式及文件可取确证。另一长期腕部PPG+ECG房颤库仅见高血压分级，不确认同步数值参考；不纳入。PubMed入库0，Crossref首登前50条无新增确证，PhysioNet PPG目录未见符合的新库，Zenodo日期查询0（指定联合关键词），Figshare近期接口403，覆盖有缺口；未获取液体负荷多模态波形研究PMC13916826具体数据说明。其余DataCite记录为统计、软件、旧版本或非BP目标。仍28套，9套连续（含逐搏），未读取个人级记录，不新增默认建模窗。"
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "partial",
+      "added": [
+        "mspm-notre-dame",
+        "mc-med-nibp",
+        "mover-nibp"
+      ],
+      "updated": [],
+      "sources": "DataCite日期三页210条、Crossref首次登记60条、PubMed及Europe PMC入库、PhysioNet PPG目录、Zenodo/Figshare近期接口、Physio-HNet与Face2Blood论文、Notre Dame CVRL协议、Stanford PhysioNet和UCI MOVER官方文档",
+      "note": "今日补录3套此前已发布但新核实可申请的间歇无创参考数据集：MSPM 103人、多部位400Hz接触PPG及3次袖带，官方机构协议；MC-MED急诊及MOVER手术室两库经Physio-HNet论文确认NBP任务，官方提供PPG原始波形和数值文件，按人计数与有效配对数区别；两库仅纳入可确认无创袖带来源的事件，MOVER官方提示部分波形增益存在已知错误。三套均有限制申请，不是直接开放下载，未提交申请、未读取个人数据。DataCite三页210条（含重复DOI），未见另一个新发布且可取的对应数据；Crossref首登前60条、PubMed入库0、Europe PMC 15条（液体负荷波形研究全文接口500，未确认可取，保留待核），无其余新条目；PhysioNet PPG目录22条按页检查范围有限，Zenodo日期接口400、Figshare403，覆盖有缺口。FaceBP、Iwaki24实际公开获取路径仍未验证；VitalVideos既有暂停状态未改；FIM-PPG8未见独立BP参考。总计31套，9套连续（含逐搏）无创参考，不设默认建模窗。"
     }
   ]
 }
