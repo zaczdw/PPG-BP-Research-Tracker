@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T00:02:10.563394+00:00",
-  "record_count": 161,
-  "reviewed_count": 161,
+  "generated_at": "2027-01-01T00:06:58.053192+00:00",
+  "record_count": 165,
+  "reviewed_count": 165,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -14888,6 +14888,377 @@
         "checked_on": "2026-12-31",
         "basis": "Crossref publisher-deposited abstract (posted 2026-12-29; created 2026-12-30)",
         "note": "Xu等，JMIR预印本2026-12-29，Crossref 12-30登记并含完整出版方摘要；正文页面暂无法访问。异常高MAE不作经全文验证的结果。非同行评议。"
+      }
+    },
+    {
+      "id": "ppgbp-162-hilo-lens-pivotal-double-auscultation",
+      "title": "Calibration-free estimation of blood pressure using the camera of a smartphone compared against double auscultation: a prospective, single-centre pivotal validation study",
+      "year": 2026,
+      "first_reported_in_daily": "2027-01-01",
+      "record_type": "paper",
+      "source": {
+        "venue": "medRxiv v1（2026-12-31）",
+        "doi": "10.64898/2026.12.31.26371820",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.12.31.26371820v1.full",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "clinical validation",
+        "calibration-free"
+      ],
+      "datasets": [
+        "瑞士单中心前瞻性132人入组、123人完成、按预定分层配额纳入85人；255个参考有效评估中253个有估计。",
+        "右食指iPhone 14 Pro 60fps RGB视频90秒；取中间30秒。左上臂双人听诊在T1/T2/T3，各次两观察者均值再取三次均值。"
+      ],
+      "input_signals": [
+        "手机食指反射PPG",
+        "年龄、性别、身高、体重"
+      ],
+      "model_method": "锁定G2C v3.3.0离线取中间30秒；RGB提取PPG形态特征并结合人口学。",
+      "main_results": "未调整 SBP/DBP ME±SD 3.41±13.31/0.45±10.10 mmHg，回归斜率0.48/0.37，r均0.66。预设zero-band后1.65±9.68/0.51±6.79；标准为SD≤10而非ISO 81060-2判据1的≤8。高BP AUC0.853，敏感度61.7%、特异度91.2%；未调整5mmHg内26.9%/34.8%。",
+      "calibration": {
+        "type": "无个体袖带校准",
+        "points": 0,
+        "timing": "无现时参考输入",
+        "notes": "锁定模型；训练数据及是否与临床队列交叉未披露。"
+      },
+      "subject_split": {
+        "status": "prospective locked-device evaluation",
+        "notes": "85人独立临床评估；开发队列与受试者重叠未明确披露。"
+      },
+      "external_validation": {
+        "status": "single-centre clinical evaluation",
+        "dataset_or_cohort": "瑞士单中心",
+        "notes": "单机型、坐姿单次访视，非连续动态或多中心。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "筛查候选而非已证明绝对估压",
+        "inference_inputs": [
+          "30秒手机食指PPG",
+          "年龄、性别、身高、体重"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "研究用锁定算法；正例需袖带确认；单机型、无动态变化验证。"
+      },
+      "leakage_audit": {
+        "abp_bp_denormalization": "未报告训练/反缩放细节。",
+        "abp_bp_alignment": "参考三时点双人听诊平均；两观察者差≤4 mmHg，三时点范围≤12 mmHg。",
+        "abp_bp_windowing": "固定中间30秒，非根据BP挑窗。",
+        "abp_bp_quality_filtering": "采集前PPG SQI；参考稳定性入组筛选；255个有效参考中2个无输出。",
+        "target_dependent_calibration": "无个体校准；主要终点用真实参考六读数范围对误差作zero-band调整（不用于推理）。",
+        "window_leakage": "三次重复评估；非随机切窗评估。",
+        "subject_leakage": "开发数据未披露，无法确认与受试者是否交叉。",
+        "notes": "zero-band以六读数均值±极差，预测在带内误差计0、带外距边缘；调整仅用于主要终点，不能与普通ME/SD直接比较。斜率说明总体幅度压缩，非同人变化斜率。",
+        "risk_level": "partially audited"
+      },
+      "notes": "Bothe等，medRxiv v1 2026-12-31，正文pp6–8、12–13、16–18，未同行评议，与12月23日8573人真实世界筛查研究不同。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2027-01-01",
+      "dataset": [
+        "瑞士单中心前瞻性132人入组、123人完成、按预定分层配额纳入85人；255个参考有效评估中253个有估计。",
+        "右食指iPhone 14 Pro 60fps RGB视频90秒；取中间30秒。左上臂双人听诊在T1/T2/T3，各次两观察者均值再取三次均值。"
+      ],
+      "inference_inputs": [
+        "30秒手机食指PPG",
+        "年龄、性别、身高、体重"
+      ],
+      "study_summary": {
+        "goal": "校验免校准手机PPG绝对估压和高血压筛查。",
+        "method": "锁定G2C v3.3.0离线取中间30秒；RGB提取PPG形态特征并结合人口学。",
+        "results": "未调整 SBP/DBP ME±SD 3.41±13.31/0.45±10.10 mmHg，回归斜率0.48/0.37，r均0.66。预设zero-band后1.65±9.68/0.51±6.79；标准为SD≤10而非ISO 81060-2判据1的≤8。高BP AUC0.853，敏感度61.7%、特异度91.2%；未调整5mmHg内26.9%/34.8%。",
+        "conclusion": "达到自定调整后判据，但未调整SD及斜率表明绝对估压仍受均值压缩限制。",
+        "takeaway": "必须并列报告未调整ME/SD、斜率、有效率及同人变化；不要把自定zero-band达标当作ISO通过。",
+        "deployment": "研究用锁定算法；正例需袖带确认；单机型、无动态变化验证。",
+        "leakage": "zero-band以六读数均值±极差，预测在带内误差计0、带外距边缘；调整仅用于主要终点，不能与普通ME/SD直接比较。斜率说明总体幅度压缩，非同人变化斜率。",
+        "evidence_status": "Bothe等，medRxiv v1 2026-12-31，正文pp6–8、12–13、16–18，未同行评议，与12月23日8573人真实世界筛查研究不同。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2027-01-01",
+        "basis": "medRxiv v1（2026-12-31）；primary-full-text",
+        "note": "Bothe等，medRxiv v1 2026-12-31，正文pp6–8、12–13、16–18，未同行评议，与12月23日8573人真实世界筛查研究不同。"
+      }
+    },
+    {
+      "id": "ppgbp-163-ricci-ppg-morphology-feature-stability",
+      "title": "Feature Stability of PPG Morphological Descriptors Across Diverse Clinical Acquisition Settings",
+      "year": 2026,
+      "first_reported_in_daily": "2027-01-01",
+      "record_type": "paper",
+      "source": {
+        "venue": "Computing in Cardiology 2026 proceedings",
+        "doi": "10.22489/CinC.2026.212",
+        "url": "https://www.cinc.org/archives/2026/pdf/CinC2026-212.pdf",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "morphology",
+        "feature stability"
+      ],
+      "datasets": [
+        "PPG-BP219、VitalDB285、MIMIC-III Ext-PPG225、MIMIC-IV63，合计792人。",
+        "临床三库30秒平稳段；四库统一2.1秒。"
+      ],
+      "input_signals": [
+        "PPG及其形态/导数"
+      ],
+      "model_method": "0.5–12 Hz，HR40–180，谱纯度>0.8、IBI CV<0.10；41个候选形态描述符中4个晚舒张PDA因缺失剔除，37个特征计算段内SD/全库SD，再跨库取中位。",
+      "main_results": "30秒稳定阈值0.30/2.1秒0.13（60百分位）；三库30秒稳定23/15/25项，四库2.1秒19/20/19/20项。b/a 0.326/0.184、d/a 0.376/0.215均超阈；时间参数Δnup 0.118/0.106，PDA A13 0.266/0.119。无血压预测MAE。",
+      "calibration": {
+        "type": "不适用",
+        "points": null,
+        "timing": "无BP预测",
+        "notes": "形态稳定性分析"
+      },
+      "subject_split": {
+        "status": "not applicable",
+        "notes": "无监督估压模型或训练/测试分割。"
+      },
+      "external_validation": {
+        "status": "cross-dataset descriptive analysis",
+        "dataset_or_cohort": "四公开库",
+        "notes": "描述性比较，不是外部估压性能。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "特征工程研究",
+        "inference_inputs": [
+          "PPG"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "可作特征质量分析；阈值仅对应文中时长与队列。"
+      },
+      "leakage_audit": {
+        "abp_bp_denormalization": "不适用",
+        "abp_bp_alignment": "无BP回归对齐",
+        "abp_bp_windowing": "按平稳PPG选30秒和2.1秒",
+        "abp_bp_quality_filtering": "PPG HR/谱/IBI质控；特征缺失>20%排除段",
+        "target_dependent_calibration": "无个体校准",
+        "window_leakage": "无训练/测试",
+        "subject_leakage": "无估压模型；跨库描述",
+        "notes": "形态稳定≠对血压敏感，二阶导数不稳定也不表示无BP关联；不能把本研究阈值直接用于不同窗口。",
+        "risk_level": "partially audited"
+      },
+      "notes": "Ricci等，CinC正式4页论文212，12月较早发表、1月1日补录，非当日新发；与论文188的跨人BP相关分析不同。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2027-01-01",
+      "dataset": [
+        "PPG-BP219、VitalDB285、MIMIC-III Ext-PPG225、MIMIC-IV63，合计792人。",
+        "临床三库30秒平稳段；四库统一2.1秒。"
+      ],
+      "inference_inputs": [
+        "PPG"
+      ],
+      "study_summary": {
+        "goal": "比较PPG形态特征的段内稳定性及跨场景一致性。",
+        "method": "0.5–12 Hz，HR40–180，谱纯度>0.8、IBI CV<0.10；41个候选形态描述符中4个晚舒张PDA因缺失剔除，37个特征计算段内SD/全库SD，再跨库取中位。",
+        "results": "30秒稳定阈值0.30/2.1秒0.13（60百分位）；三库30秒稳定23/15/25项，四库2.1秒19/20/19/20项。b/a 0.326/0.184、d/a 0.376/0.215均超阈；时间参数Δnup 0.118/0.106，PDA A13 0.266/0.119。无血压预测MAE。",
+        "conclusion": "时间/部分振幅比更稳定；不能直接证明绝对或同人估压性能。",
+        "takeaway": "同窗长比较质量与同人BP变化敏感性，不仅看相关性。",
+        "deployment": "可作特征质量分析；阈值仅对应文中时长与队列。",
+        "leakage": "形态稳定≠对血压敏感，二阶导数不稳定也不表示无BP关联；不能把本研究阈值直接用于不同窗口。",
+        "evidence_status": "Ricci等，CinC正式4页论文212，12月较早发表、1月1日补录，非当日新发；与论文188的跨人BP相关分析不同。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2027-01-01",
+        "basis": "Computing in Cardiology 2026 proceedings；primary-full-text",
+        "note": "Ricci等，CinC正式4页论文212，12月较早发表、1月1日补录，非当日新发；与论文188的跨人BP相关分析不同。"
+      }
+    },
+    {
+      "id": "ppgbp-164-artevu-seasonal-exercise",
+      "title": "Breaking the Seasonal Barrier: Feasibility of Cuffless Fingertip-Based Continuous Blood Pressure Monitoring for Older Adults During Winter Exercise",
+      "year": 2026,
+      "first_reported_in_daily": "2027-01-01",
+      "record_type": "paper",
+      "source": {
+        "venue": "Cureus 18(11) e120466",
+        "doi": "10.7759/cureus.120466",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13920567/",
+        "verification": "primary-full-text"
+      },
+      "topics": [
+        "cuffless BP",
+        "mechanical pulse",
+        "exercise",
+        "calibration"
+      ],
+      "datasets": [
+        "11名社区老人，73.1±8.8岁；室外夏26.5°C冬7.4°C，室内运动环境22–25°C。",
+        "每季休息、运动结束1分钟内、恢复2分钟三时点；Omron HCR-7204T上臂袖带对照。"
+      ],
+      "input_signals": [
+        "指尖机械脉搏信号（非光学PPG）"
+      ],
+      "model_method": "ArteVu机械指尖测压设备，每场开始袖带校准；比较夏冬运动前后与恢复时点。",
+      "main_results": "SBP夏季ME±SD 0.2±9.4 mmHg、r0.93；冬季3.1±11.2、r0.88。样本小，室内环境温控，三时点间歇参考，并非运动中连续参考验证。",
+      "calibration": {
+        "type": "每次会话初始袖带校准",
+        "points": null,
+        "timing": "每场开始",
+        "notes": "长期精度依赖定期个体校准；具体算法未公开。"
+      },
+      "subject_split": {
+        "status": "device evaluation",
+        "notes": "11人重复季节测量；训练划分未披露。"
+      },
+      "external_validation": {
+        "status": "small comparative study",
+        "dataset_or_cohort": "日本社区老人",
+        "notes": "不是多中心标准化临床试验。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "机械式设备可行性研究",
+        "inference_inputs": [
+          "机械指尖脉搏",
+          "本次初始袖带校准"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "每次测量会话先校准，不能作为免校准PPG算法证据。"
+      },
+      "leakage_audit": {
+        "abp_bp_denormalization": "算法未披露",
+        "abp_bp_alignment": "袖带与指尖同时或紧接测量；手同心高",
+        "abp_bp_windowing": "三离散测量时点，连续信号不构成连续参考",
+        "abp_bp_quality_filtering": "未披露",
+        "target_dependent_calibration": "每场袖带初校",
+        "window_leakage": "重复时点非模型训练分割",
+        "subject_leakage": "训练人群未披露",
+        "notes": "室外冷环境与实际室内测量有区别；小样本、每次校准、非连续金标准，不能证明冬季野外连续估压。",
+        "risk_level": "partially audited"
+      },
+      "notes": "Mizutani等，期刊2026-11-29，12月31日PubMed/PMC入库；基于4月预印本的期刊版本，库内未发现重复。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2027-01-01",
+      "dataset": [
+        "11名社区老人，73.1±8.8岁；室外夏26.5°C冬7.4°C，室内运动环境22–25°C。",
+        "每季休息、运动结束1分钟内、恢复2分钟三时点；Omron HCR-7204T上臂袖带对照。"
+      ],
+      "inference_inputs": [
+        "机械指尖脉搏",
+        "本次初始袖带校准"
+      ],
+      "study_summary": {
+        "goal": "检验机械式无袖带指尖BP设备在不同季节与轻运动环境的可行性。",
+        "method": "ArteVu机械指尖测压设备，每场开始袖带校准；比较夏冬运动前后与恢复时点。",
+        "results": "SBP夏季ME±SD 0.2±9.4 mmHg、r0.93；冬季3.1±11.2、r0.88。样本小，室内环境温控，三时点间歇参考，并非运动中连续参考验证。",
+        "conclusion": "季节间可测但冬季误差增大，需大样本及正式验证。",
+        "takeaway": "用于机械式对照与温度设计，不能当光学PPG模型性能。",
+        "deployment": "每次测量会话先校准，不能作为免校准PPG算法证据。",
+        "leakage": "室外冷环境与实际室内测量有区别；小样本、每次校准、非连续金标准，不能证明冬季野外连续估压。",
+        "evidence_status": "Mizutani等，期刊2026-11-29，12月31日PubMed/PMC入库；基于4月预印本的期刊版本，库内未发现重复。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2027-01-01",
+        "basis": "Cureus 18(11) e120466；primary-full-text",
+        "note": "Mizutani等，期刊2026-11-29，12月31日PubMed/PMC入库；基于4月预印本的期刊版本，库内未发现重复。"
+      }
+    },
+    {
+      "id": "ppgbp-165-ppg-map-hemorrhage-swine",
+      "title": "Waveform-Based Artificial Intelligence for Hemorrhage Assessment and Autonomous Resuscitation Management in Swine",
+      "year": 2026,
+      "first_reported_in_daily": "2027-01-01",
+      "record_type": "paper",
+      "source": {
+        "venue": "Advanced Science（2026-12-31）",
+        "doi": "10.1002/advs.79488",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43259472/",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "PPG",
+        "MAP",
+        "cuffless BP",
+        "animal study",
+        "Kalman filter"
+      ],
+      "datasets": [
+        "失血性休克猪实验，摘要未报告样本数、采样率及训练/测试具体分割。"
+      ],
+      "input_signals": [
+        "PPG",
+        "间歇模拟袖带MAP"
+      ],
+      "model_method": "Kalman滤波融合PPG估计MAP与间歇模拟袖带参考；研究主要为出血评估和自动复苏。",
+      "main_results": "MAP中位绝对误差由PPG估计6.03降至融合4.40 mmHg；10mmHg内比率69.09%→79.29%。非人体SBP/DBP验证，模拟袖带来源与时序待查。",
+      "calibration": {
+        "type": "间歇模拟袖带融合",
+        "points": null,
+        "timing": "间歇",
+        "notes": "摘要未报告间隔/校准细节；不是完全免袖带。"
+      },
+      "subject_split": {
+        "status": "not reported",
+        "notes": "摘要未报告MAP模型开发与测试分割。"
+      },
+      "external_validation": {
+        "status": "animal experiment",
+        "dataset_or_cohort": "猪出血性休克模型",
+        "notes": "非人体临床验证。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "动物实验研究",
+        "inference_inputs": [
+          "PPG",
+          "间歇模拟袖带MAP"
+        ],
+        "current_reference_bp_required": true,
+        "notes": "融合式MAP估计依赖间歇参考；不能当人体PPG-only或家庭设备验证。"
+      },
+      "leakage_audit": {
+        "abp_bp_denormalization": "未披露",
+        "abp_bp_alignment": "未披露模拟袖带来源和时间对应",
+        "abp_bp_windowing": "未披露",
+        "abp_bp_quality_filtering": "未披露",
+        "target_dependent_calibration": "明确使用模拟间歇袖带融合",
+        "window_leakage": "未披露",
+        "subject_leakage": "未披露",
+        "notes": "仅摘要，数值是MAP中位绝对误差而非mean MAE；参考参与融合，需全文审查来源/时序/隔离，不能与PPG-only直接比较。",
+        "risk_level": "partially audited"
+      },
+      "notes": "PubMed 43259472，出版方摘要已核实；全文及样本量未核实，待跟进。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2027-01-01",
+      "dataset": [
+        "失血性休克猪实验，摘要未报告样本数、采样率及训练/测试具体分割。"
+      ],
+      "inference_inputs": [
+        "PPG",
+        "间歇模拟袖带MAP"
+      ],
+      "study_summary": {
+        "goal": "评价PPG估计结合间歇参考的MAP追踪在动物失血模型中的价值。",
+        "method": "Kalman滤波融合PPG估计MAP与间歇模拟袖带参考；研究主要为出血评估和自动复苏。",
+        "results": "MAP中位绝对误差由PPG估计6.03降至融合4.40 mmHg；10mmHg内比率69.09%→79.29%。非人体SBP/DBP验证，模拟袖带来源与时序待查。",
+        "conclusion": "模拟参考融合降低MAP误差；人体动态性能未知。",
+        "takeaway": "比较纯PPG、固定参考及融合策略，明确参考输入；不外推动物结果。",
+        "deployment": "融合式MAP估计依赖间歇参考；不能当人体PPG-only或家庭设备验证。",
+        "leakage": "仅摘要，数值是MAP中位绝对误差而非mean MAE；参考参与融合，需全文审查来源/时序/隔离，不能与PPG-only直接比较。",
+        "evidence_status": "PubMed 43259472，出版方摘要已核实；全文及样本量未核实，待跟进。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2027-01-01",
+        "basis": "Advanced Science（2026-12-31）；primary-abstract",
+        "note": "PubMed 43259472，出版方摘要已核实；全文及样本量未核实，待跟进。"
       }
     }
   ]
