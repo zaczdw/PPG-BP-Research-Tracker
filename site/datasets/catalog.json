@@ -496,6 +496,38 @@
       "url": "https://mover.ics.uci.edu/download.html",
       "source": "https://doi.org/10.24432/C5VS5G",
       "added": "2026-12-31"
+    },
+    {
+      "id": "mimic3-matched-nibp",
+      "name": "MIMIC-III Waveform Matched（原始库PPG＋间歇NIBP子集）",
+      "version": "v1.0（2020-04-07）；DOI 10.13026/c2294b",
+      "people": "全匹配库10,282名独立ICU患者；22,317波形记录、22,247数值记录。具备同时可用PPG和NIBP实测事件的具体人数未公布，须自行筛选。",
+      "site": "ICU床旁监护仪脉搏血氧PLETH，探头位置、反射/透射及波长未按记录注明。",
+      "signals": "原始WFDB波形（通常125Hz；按头文件确认），PPG、ECG、呼吸、有创ABP等；配套numerics包含非侵入BP与有创压力、SpO₂、HR等。",
+      "reference": "间歇无创袖带NIBP的SBP/DBP/MAP数值；与有创ABP分离。数值记录可能按固定采样网格存储或重复保持，应仅选确证真实测量事件。",
+      "type": "intermittent",
+      "protocol": "Beth Israel Deaconess成人/新生儿ICU常规监护；同一患者可多次住院、多个长记录和变更信号段，波形和数值通过记录与时间戳配对，未保证同步每时点。",
+      "access": "公开下载｜PhysioNet项目页提供独立波形及数值记录索引与下载命令；ODbL 1.0，遵循署名及数据库许可。官方索引与许可文件HEAD 200；全库约2.4TB。若需另接MIMIC-III临床表须遵守其独立授权。未下载个人数据。",
+      "use": "适合基于真实无创袖带事件进行ICU配对验证；与PulseDB-MIMIC、MIMIC-III-Ext-PPG、MIMIC-BP等源患者可能重叠，须先按原始subject_id排重，不视为独立外部队列或真实日常穿戴。",
+      "url": "https://physionet.org/content/mimic3wdb-matched/1.0/",
+      "source": "https://doi.org/10.13026/c2294b",
+      "added": "2027-01-01"
+    },
+    {
+      "id": "mimic4-waveform-nibp",
+      "name": "MIMIC-IV Waveform（PPG＋间歇NIBP子集）",
+      "version": "v0.1.0（2022-07-10技术预览）；DOI 10.13026/a2mw-f949",
+      "people": "当前公开版198名独立患者、200记录；非全部具备有效PPG/NIBP配对，实际可用人数未公布。",
+      "site": "ICU床旁监护脉搏血氧PPG；采集部位、光路及波长未详述。",
+      "signals": "WFDB多段原始波形（FLAC压缩，按各通道采样元数据读取，不把帧率等同采样率）、PPG/ECG/呼吸及部分ABP；另有压缩CSV数值表。",
+      "reference": "床旁监护间歇无创BP（NIBP）不规则采集数值；按数值列/时间判别，与有创压力分开，具体袖带设备未知。",
+      "type": "intermittent",
+      "protocol": "Beth Israel Deaconess ICU常规采集；记录按subject_id/hadm_id组织；时间间隔以头文件counter_freq与数值表时间换算，缺失及重复测量核查。",
+      "access": "公开下载｜PhysioNet官方ODbL 1.0；提供文件目录、RECORDS和下载命令，官方索引及许可HEAD 200；当前发布总约12.8GB，非预告的后续万条版本。如关联MIMIC-IV临床表需单独取得对应资格。未下载个人数据。",
+      "use": "适合小规模跨版本ICU NIBP事件验证、时间配对流程开发；必须筛选可确认袖带标记和真实测量时点，不作为连续非侵入参考，注意与基于MIMIC-IV开发的数据/模型排重。",
+      "url": "https://physionet.org/content/mimic4wdb/0.1.0/",
+      "source": "https://doi.org/10.13026/a2mw-f949",
+      "added": "2027-01-01"
     }
   ],
   "checks": [
@@ -674,6 +706,17 @@
       "updated": [],
       "sources": "DataCite日期三页210条、Crossref首次登记60条、PubMed及Europe PMC入库、PhysioNet PPG目录、Zenodo/Figshare近期接口、Physio-HNet与Face2Blood论文、Notre Dame CVRL协议、Stanford PhysioNet和UCI MOVER官方文档",
       "note": "今日补录3套此前已发布但新核实可申请的间歇无创参考数据集：MSPM 103人、多部位400Hz接触PPG及3次袖带，官方机构协议；MC-MED急诊及MOVER手术室两库经Physio-HNet论文确认NBP任务，官方提供PPG原始波形和数值文件，按人计数与有效配对数区别；两库仅纳入可确认无创袖带来源的事件，MOVER官方提示部分波形增益存在已知错误。三套均有限制申请，不是直接开放下载，未提交申请、未读取个人数据。DataCite三页210条（含重复DOI），未见另一个新发布且可取的对应数据；Crossref首登前60条、PubMed入库0、Europe PMC 15条（液体负荷波形研究全文接口500，未确认可取，保留待核），无其余新条目；PhysioNet PPG目录22条按页检查范围有限，Zenodo日期接口400、Figshare403，覆盖有缺口。FaceBP、Iwaki24实际公开获取路径仍未验证；VitalVideos既有暂停状态未改；FIM-PPG8未见独立BP参考。总计31套，9套连续（含逐搏）无创参考，不设默认建模窗。"
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "partial",
+      "added": [
+        "mimic3-matched-nibp",
+        "mimic4-waveform-nibp"
+      ],
+      "updated": [],
+      "sources": "PhysioNet PPG三页目录与MIMIC-III/IV官方原始库文档、公开索引/许可HEAD；DataCite日期检索、Crossref首登60条、PubMed及Europe PMC入库、Zenodo/Figshare接口，Face2Blood全文和液体负荷研究全文",
+      "note": "补录两套此前已发布的开放原始临床库的无创袖带子集：MIMIC-III Waveform Matched（全库10,282人）及MIMIC-IV Waveform v0.1.0（公开技术预览198人）。两库明确有PPG波形及间歇NIBP数值，公开目录、许可和索引可达，未读取个体记录；全库人数非有效配对人数，有创BP不得混入且需与衍生训练库按人排重。DataCite联合关键词日期第一页7条、后两页0（接口总数7–8变动），无确证新数据集；宽检索超时/500。Crossref首登60条、PubMed入库7、Europe PMC入库32条；Zenodo、Figshare接口403，覆盖有缺口。PhysioNet PPG三页目录核查：Finger-PIP 24人10kHz ECG/PPG/机械脉搏但无独立BP真值；MIMIC-III-Ext-PPG标签由有创ABP推导并非袖带。液体负荷PMC13916826全文确认原始可识别波形不对外，作者可申请的是聚合派生指标，排除；Face2Blood声明Iwaki24不公开，FaceBP宣称可用但仍未找到核实入口；Yunnan双波长Figshare记录403且独立BP参考未核实。未把样本/文件数当人数，不设默认建模窗。总计33套，9套连续（含逐搏）。"
     }
   ]
 }
