@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T00:06:58.053192+00:00",
-  "record_count": 165,
-  "reviewed_count": 165,
+  "generated_at": "2027-01-02T00:07:33.496467+00:00",
+  "record_count": 166,
+  "reviewed_count": 166,
   "records": [
     {
       "id": "ppgbp-001-blood-pressure-estimation-from-ppg-a-comparative-study-of-direct-and-ecg",
@@ -15259,6 +15259,104 @@
         "checked_on": "2027-01-01",
         "basis": "Advanced Science（2026-12-31）；primary-abstract",
         "note": "PubMed 43259472，出版方摘要已核实；全文及样本量未核实，待跟进。"
+      }
+    },
+    {
+      "id": "ppgbp-166-aurora-calibration-conditioned-tonometry",
+      "title": "Ambulatory Cuffless Blood Pressure Tracking From Wrist Photoplethysmography and Electrocardiography With Calibration Conditioning and Training-Only Tonometric Supervision: Development and Validation Study (Preprint)",
+      "year": 2026,
+      "first_reported_in_daily": "2027-01-02",
+      "record_type": "paper",
+      "source": {
+        "venue": "JMIR Preprints (2026-12-09)",
+        "doi": "10.2196/preprints.119034",
+        "url": "https://doi.org/10.2196/preprints.119034",
+        "verification": "primary-abstract"
+      },
+      "topics": [
+        "PPG",
+        "cuffless BP",
+        "Aurora-BP",
+        "calibration",
+        "ambulatory tracking"
+      ],
+      "datasets": [
+        "Aurora-BP：摘要报告1221人；开发939人、预锁定测试243人；最终测试234人3943次测量。人数差异和排除原因待全文核实。",
+        "腕部PPG、I导联ECG、加速度、桡动脉张力波及实验室/动态/回访袖带参考。"
+      ],
+      "input_signals": [
+        "腕部PPG",
+        "可选ECG",
+        "单次袖带校准测量及血压"
+      ],
+      "model_method": "共享CNN-Transformer编码当前10秒窗与校准测量，预测相对校准袖带BP的变化；桡动脉张力波仅作训练辅助重建目标，ECG dropout支持PPG-only和PPG+ECG；模型1.6M参数。",
+      "main_results": "开发5折CV SBP/DBP MAE 8.27/6.02 mmHg（最强特征GBDT 8.80/6.31）；锁定测试234人3943次 7.70/5.93 vs 8.39/6.41，差值−0.69/−0.48；SBP距校准≥20 mmHg时误差19.3→15.9，夜间下降1.3，小变化<5时基线略好；SBP SD 10.4，未达作者援引的8 mmHg阈值。摘要称PPG-only仍优于基线，单独数值未披露。",
+      "calibration": {
+        "type": "一次袖带个体校准",
+        "points": 1,
+        "timing": "既往校准；具体流程未核实",
+        "notes": "预测相对校准BP变化；当前配对真值参与流程与否待全文。"
+      },
+      "subject_split": {
+        "status": "subject-disjoint reported",
+        "notes": "作者报告开发939人、锁定243人，实际234人3943次；开发5折，按人隔离；摘要称预先固定协议，尚未核验代码。"
+      },
+      "external_validation": {
+        "status": "not reported",
+        "dataset_or_cohort": "Aurora-BP锁定内部队列",
+        "notes": "内部锁定测试，不是独立外部数据集。"
+      },
+      "deployment": {
+        "level": "research-only",
+        "judgment": "一次校准后的腕部方案",
+        "inference_inputs": [
+          "腕部PPG",
+          "可选ECG",
+          "单次袖带校准测量及血压"
+        ],
+        "current_reference_bp_required": false,
+        "notes": "推理使用当前腕PPG、可选ECG及既往校准记录，不需同步桡动脉张力波；不是免校准。具体配对、预处理、校准时间和输入细节待全文。"
+      },
+      "leakage_audit": {
+        "abp_bp_denormalization": "未披露",
+        "abp_bp_alignment": "未披露参考与PPG配对细节",
+        "abp_bp_windowing": "当前10秒窗；选窗是否依赖参考未知",
+        "abp_bp_quality_filtering": "未披露",
+        "target_dependent_calibration": "一次袖带BP作为模型基准；目标时点相对校准时序待查",
+        "window_leakage": "报告按人隔离；窗口细节未核验",
+        "subject_leakage": "报告锁定受试者隔离；未独立复核",
+        "notes": "摘要称按人隔离、一次锁定测试、张力波训练专用；测试参考BP是否参与切窗/对齐/反归一化、校准与目标时序及质控均需全文核实。",
+        "risk_level": "partially audited"
+      },
+      "notes": "Yang等，JMIR预印本，Crossref出版者存证日期2026-12-09、登记2026-12-21；1月2日经VitalDB引用列表回溯补录，非当日新发。仅核实出版者提交摘要，未获全文或独立外部队列。",
+      "audit_status": "priority-reviewed",
+      "evidence_checked_on": "2027-01-02",
+      "dataset": [
+        "Aurora-BP：摘要报告1221人；开发939人、预锁定测试243人；最终测试234人3943次测量。人数差异和排除原因待全文核实。",
+        "腕部PPG、I导联ECG、加速度、桡动脉张力波及实验室/动态/回访袖带参考。"
+      ],
+      "inference_inputs": [
+        "腕部PPG",
+        "可选ECG",
+        "单次袖带校准测量及血压"
+      ],
+      "study_summary": {
+        "goal": "评估一次袖带校准后腕部PPG及可选ECG跟踪日常血压变化；检验训练期张力波监督的增益。",
+        "method": "共享CNN-Transformer编码当前10秒窗与校准测量，预测相对校准袖带BP的变化；桡动脉张力波仅作训练辅助重建目标，ECG dropout支持PPG-only和PPG+ECG；模型1.6M参数。",
+        "results": "开发5折CV SBP/DBP MAE 8.27/6.02 mmHg（最强特征GBDT 8.80/6.31）；锁定测试234人3943次 7.70/5.93 vs 8.39/6.41，差值−0.69/−0.48；SBP距校准≥20 mmHg时误差19.3→15.9，夜间下降1.3，小变化<5时基线略好；SBP SD 10.4，未达作者援引的8 mmHg阈值。摘要称PPG-only仍优于基线，单独数值未披露。",
+        "conclusion": "相对于工程特征基线增益有限且大变化误差仍高，需独立验证；不能据此宣称临床达标。",
+        "takeaway": "建议对比冻结校准值与校准条件模型，单独按同人变化幅度、夜间及运动后分层；不要将整体MAE当成大变化性能。",
+        "deployment": "推理使用当前腕PPG、可选ECG及既往校准记录，不需同步桡动脉张力波；不是免校准。具体配对、预处理、校准时间和输入细节待全文。",
+        "leakage": "摘要称按人隔离、一次锁定测试、张力波训练专用；测试参考BP是否参与切窗/对齐/反归一化、校准与目标时序及质控均需全文核实。",
+        "evidence_status": "Yang等，JMIR预印本，Crossref出版者存证日期2026-12-09、登记2026-12-21；1月2日经VitalDB引用列表回溯补录，非当日新发。仅核实出版者提交摘要，未获全文或独立外部队列。"
+      },
+      "publication_audit": {
+        "status": "verified",
+        "verified_year": 2026,
+        "display_year": "2026",
+        "checked_on": "2027-01-02",
+        "basis": "JMIR preprints；Crossref publisher-deposited abstract",
+        "note": "Yang等，JMIR预印本，Crossref出版者存证日期2026-12-09、登记2026-12-21；1月2日经VitalDB引用列表回溯补录，非当日新发。仅核实出版者提交摘要，未获全文或独立外部队列。"
       }
     }
   ]
