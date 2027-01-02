@@ -528,6 +528,38 @@
       "url": "https://physionet.org/content/mimic4wdb/0.1.0/",
       "source": "https://doi.org/10.13026/a2mw-f949",
       "added": "2027-01-01"
+    },
+    {
+      "id": "healthring",
+      "name": "HealthRing（清华 RingDatasetV2.1）",
+      "version": "V2.1.1（2026-11-30，Archive Fix）；DOI 10.5281/zenodo.24684562（替代压缩包损坏的V2.1.0）",
+      "people": "全库54人：Study 1/2共34人42次会话（26人参加刺激任务Study 1、16人参加日常活动Study 2，其中8人重叠），跑台20人无BP标签。论文表4报告112个有效SBP/DBP读数；实际有效配对人数未独立核验。",
+      "site": "手指戒指：自研Ring 1反射式、Ring 2透射式；Study 1/2两戒指，Study 3仅反射式。",
+      "signals": "Study 1/2红光及IR PPG、三轴ACC 100 Hz；指尖血氧仪BVP 20 Hz/HR/SpO₂、呼吸带50 Hz；Study 3原始戒指25 Hz重采样100 Hz，胸部ECG原始128 Hz。发布PKL中含原始波形数组和对齐标签。",
+      "reference": "Omron U726J电子上臂袖带SBP/DBP；Study 1各活动前后间歇测量；Study 2协议未测BP，Study 3的BP列为空。不能把邻近袖带标签等同连续或瞬时真值。",
+      "type": "intermittent",
+      "protocol": "Study 1静坐、低氧刺激及深蹲，Study 2坐、说话、头动、站、原地走；Study 3跑台。Study 1/2共28.21小时、Study 3约21.55小时。论文按近邻袖带读数配对，发布文件以实际采集段组织；非全部信号段具备独立BP参考。",
+      "access": "公开下载｜CC BY 4.0。Zenodo V2.1.1官方记录页面及API HTTP 200，access_right=open，文件列表明确列出18个独立ZIP（9个Study 1/2、9个跑台）以及README、清单、SHA256SUMS和许可。旧V2.1.0上传截断，应取修正版。未下载人体文件。",
+      "use": "适合戒指反射/透射PPG对比、刺激前后及袖带配对估压。按参与者隔离双戒指与重复会话，注意有效BP覆盖稀疏；跑台和无袖带的日常活动不能用来验证动态BP。数据许可CC BY 4.0，RingTool代码许可RAIL-S另行核对。",
+      "url": "https://zenodo.org/records/24684562",
+      "source": "https://doi.org/10.1038/s41597-026-07289-x",
+      "added": "2027-01-02"
+    },
+    {
+      "id": "heart-watch",
+      "name": "HEART-Watch（Google Pixel Watch）",
+      "version": "2026-08-25 PLOS Digital Health；DOI 10.1371/journal.pdig.0001647",
+      "people": "40名健康成人（23女、17男，19–75岁），作者报告每人5次袖带读数（名义200次），实际有效信号配对数需核验。",
+      "site": "左腕Google Pixel Watch反射式PPG；左腕与右手指接触表冠形成手表I导联ECG；独立胸部I导联ECG；右上臂袖带。",
+      "signals": "原始双接收通道PPG约68 Hz（第二通道含明确脉搏，第一通道功能未正式证实）、手表ECG与胸ECG 250 Hz、三轴ACC约6 Hz；提供原始CSV及统一250 Hz时间对齐CSV，非原生PPG 250 Hz。",
+      "reference": "右上臂Omron BP5000电子袖带间歇SBP/DBP/HR；每人2次坐位、3次站位，无行走中袖带读数。袖带充气前约30秒记录且采集持续至读数出现。",
+      "type": "intermittent",
+      "protocol": "单次实验室访问，坐、站、走各4分钟；姿势之间及步行后测BP，采集同步腕部和胸部信号。表/胸时钟先时间戳再用R峰常数时移校对；充气前后及姿势对应须保留。",
+      "access": "机构申请｜期刊Data Availability明确：由UHN OneDrive维护；向联合PI milad.lankarany@uhn.ca提交研究计划、签署数据访问协议，批准后提供数据与Jupyter代码；REB编号24-5559。非匿名公开下载，未申请。",
+      "use": "适合消费级腕PPG与ECG、姿势相关变化和跨年龄外部验证；不能把行走段与站位读数混为连续参考，不建议将期刊CC BY许可直接套用受限数据，商业用途须按访问协议确认。",
+      "url": "https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001647",
+      "source": "https://doi.org/10.1371/journal.pdig.0001647",
+      "added": "2027-01-02"
     }
   ],
   "checks": [
@@ -717,6 +749,17 @@
       "updated": [],
       "sources": "PhysioNet PPG三页目录与MIMIC-III/IV官方原始库文档、公开索引/许可HEAD；DataCite日期检索、Crossref首登60条、PubMed及Europe PMC入库、Zenodo/Figshare接口，Face2Blood全文和液体负荷研究全文",
       "note": "补录两套此前已发布的开放原始临床库的无创袖带子集：MIMIC-III Waveform Matched（全库10,282人）及MIMIC-IV Waveform v0.1.0（公开技术预览198人）。两库明确有PPG波形及间歇NIBP数值，公开目录、许可和索引可达，未读取个体记录；全库人数非有效配对人数，有创BP不得混入且需与衍生训练库按人排重。DataCite联合关键词日期第一页7条、后两页0（接口总数7–8变动），无确证新数据集；宽检索超时/500。Crossref首登60条、PubMed入库7、Europe PMC入库32条；Zenodo、Figshare接口403，覆盖有缺口。PhysioNet PPG三页目录核查：Finger-PIP 24人10kHz ECG/PPG/机械脉搏但无独立BP真值；MIMIC-III-Ext-PPG标签由有创ABP推导并非袖带。液体负荷PMC13916826全文确认原始可识别波形不对外，作者可申请的是聚合派生指标，排除；Face2Blood声明Iwaki24不公开，FaceBP宣称可用但仍未找到核实入口；Yunnan双波长Figshare记录403且独立BP参考未核实。未把样本/文件数当人数，不设默认建模窗。总计33套，9套连续（含逐搏）。"
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "partial",
+      "added": [
+        "healthring",
+        "heart-watch"
+      ],
+      "updated": [],
+      "sources": "HealthRing Scientific Data全文、Zenodo官方V2.1.0/1 API及DataCite; HEART-Watch PLOS全文、作者arXiv表5；PhysioNet PPG三页、DataCite日期检索、Zenodo近期检索、Figshare近期首100条、Crossref首登60条、PubMed与Europe PMC",
+      "note": "补录两套既有但新核实可取的间歇参考库：HealthRing V2.1.1开放修正档（54人总库；Study 1有26人，Study 2无BP测量、Study 3无BP标签；论文表4共112次参考），作者明确旧版ZIP截断，使用新18份ZIP；HEART-Watch 40人、坐站5次袖带参考，可提交研究计划并签协议获UHN数据。Zenodo缩小关键词检索6条，tcVNS指端PPG无独立BP、VitalDB血气衍生库仅实验室检验标签、代谢生理包为模拟，排除；其余软件、综述无新库。PeriWaveSync-ABG 1033人公开ECG/PPG与抽血同时的SBP/DBP，但未核实压力来自无创袖带还是有创动脉，暂不纳入。CM-CAD仅确认侵入性血流动力学；SensSmartTech 32人双部位PPG/ECG无独立BP数值，HeartCycle以ECHO为参考，同样排除。PhysioNet PPG三页22条，PubMed 9条、Europe PMC 16条、Crossref60条；Figshare最新首100条题名未见符合者，DataCite宽及窄检索超时，覆盖部分。FaceBP入口与Yunnan独立BP未核实。未读取个人记录，未设置默认建模窗口。总计35套，9套连续（含逐搏）。"
     }
   ]
 }
